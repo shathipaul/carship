@@ -36,7 +36,7 @@ export default function Footer() {
                     © and ™ CARSHIP.COM, a Lead Artisan LLC service. All rights reserved.
                 </div>
                 <div className="container relative mx-auto">
-                    <div className="text-center">
+                    <div className="text-center px-1">
                         All other product names, logos, and brands are property of their respective owners. All company, product and service names used in this website are for identification purposes only. Use of these names, logos, and brands does not imply endorsement.
                     </div>
                 </div>

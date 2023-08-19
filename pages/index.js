@@ -9,7 +9,6 @@ import ServiceSection from '@/components/ServicesSection'
 import VideoSection from '@/components/VideoSection'
 import WhySection from '@/components/WhySection'
 import { Inter } from 'next/font/google'
-import { san } from 'next/font/google'
 import Head from 'next/head'
 
 const inter = Inter({ subsets: ['latin'] })

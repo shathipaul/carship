@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
 
 export default function Header() {
@@ -47,9 +48,12 @@ export default function Header() {
                         </p>
                     </div>
                     <div className="justify-center p-5 self-center">
-                        <button className="animate-bounce bg-pink-700 hover:bg-pink-800 px-5 sm:px-6 py-3 sm:py-5 rounded shadow-md text-xl sm:text-2xl animated-button">
-                            Calculate Your Rate
-                        </button>
+                        <Link href={'/form'}>
+                            <button className="animate-bounce bg-pink-700 hover:bg-pink-800 px-5 sm:px-6 py-3 sm:py-5 rounded shadow-md text-xl sm:text-2xl animated-button">
+                                Calculate Your Rate
+                            </button>
+                        </Link>
+
                     </div>
                 </div>
 
