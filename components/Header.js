@@ -1,6 +1,5 @@
 import { Typewriter } from "react-simple-typewriter";
 
-// import "../styles/common.css"
 export default function Header() {
     return (
         <header className="bg-gradient-to-b from-black p-2 pb-16 pt-10 sm:pt-14 md:pt-16 lg:pt-24 relative to-blue-900 via-gray-900">

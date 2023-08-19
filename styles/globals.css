@@ -33,6 +33,10 @@ body {
   padding-top: 56.25%;
 }
 
+.leading-tight {
+  line-height: 1.25;
+}
+
 .font-carship {
   font-family: Rambla, Bangla630, sans-serif;
 }
