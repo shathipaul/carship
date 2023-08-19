@@ -17,7 +17,7 @@ export default function ClientSection() {
                 <div className="flex flex-col py-10 space-y-10">
                     <div className="text-center text-gray-400 text-xs sm:text-base">
                         <span className="font-carship italic text-sm sm:text-lg letter-spacing">
-                            carship
+                            carship {' '}
                         </span>
                         <span>
                             users regularly arrive from:

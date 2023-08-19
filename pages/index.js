@@ -8,22 +8,33 @@ import VideoSection from '@/components/VideoSection'
 import WhySection from '@/components/WhySection'
 import { Inter } from 'next/font/google'
 import { san } from 'next/font/google'
+import Head from 'next/head'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export default function Home() {
   return (
-    <main
-      className={`bg-black font-sans pt-5 text-white ${inter.className}`}
-    >
-      <Navbar />
-      <Header />
-      <VideoSection />
-      <ClientSection />
-      <ServiceSection />
-      <WhySection />
-      <ReviewSection />
-      <Footer />
-    </main>
+    <>
+      <Head>
+        <title>Car Shipping Quotes | CarShip.com</title>
+        <meta
+          name="description"
+          content="Your page description goes here."
+        />
+      </Head>
+      <main
+        className={`bg-black font-sans pt-5 text-white ${inter.className}`}
+      >
+        <Navbar />
+        <Header />
+        <VideoSection />
+        <ClientSection />
+        <ServiceSection />
+        <WhySection />
+        <ReviewSection />
+        <Footer />
+      </main>
+    </>
+
   )
 }

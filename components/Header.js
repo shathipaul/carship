@@ -23,10 +23,10 @@ export default function Header() {
                                             'hatchback',
                                             'car!'
                                         ]}
-                                        loop={3}
+                                        loop={1}
                                         cursor
                                         cursorStyle='_'
-                                        typeSpeed={70}
+                                        typeSpeed={50}
                                         deleteSpeed={50}
                                         delaySpeed={1400}
                                     /></span>
@@ -36,9 +36,9 @@ export default function Header() {
                     <div className="leading-7 self-center text-gray-300 text-sm sm:text-xl">
                         <p>
                             <span className="font-bold text-base sm:text-2xl text-green-400">
-                                Real quotes
+                                Real quotes {' '}
                             </span>
-                            with rates as-low-as
+                            with rates as-low-as {' '}
                             <span className="font-bold text-base sm:text-2xl text-blue-600">
                                 33$ per mile
                             </span>
