@@ -1,3 +1,4 @@
+import { rambla } from "@/pages";
 import Link from "next/link";
 import { useState } from "react";
 import { Typewriter } from "react-simple-typewriter";
@@ -20,7 +21,7 @@ export default function Header() {
             <div className="container mx-auto relative">
                 <div className="content-center flex flex-col mt-14 space-y-14 text-center">
                     <div className="self-center">
-                        <h1 className="font-bold text-4xl sm:text-6xl lg:text-7xl">
+                        <h1 className={`${rambla.className} text-4xl sm:text-6xl lg:text-7xl`}>
                             The best way to
                             <br />
                             <span className="bg-clip-text bg-gradient-to-r from-green-400 italic text-transparent to-blue-600">

@@ -2,6 +2,7 @@ import Image from "next/image";
 import img1 from "../public/assets/service-image/icon1.svg"
 import img2 from "../public/assets/service-image/icon2.svg"
 import img3 from "../public/assets/service-image/icon3.svg"
+import { rambla } from "@/pages";
 
 export default function ServiceSection() {
     const imgData = [
@@ -13,7 +14,7 @@ export default function ServiceSection() {
         <section className="bg-gradient-to-b from-blue-900 lg:py-10 relative to-gray-900">
             <div className="container mx-auto px-4 relative">
                 <div className="content-center flex flex-col py-10 space-y-10 text-center">
-                    <h2 className="italic font-semibold text-2xl sm:text-3xl text-gray-200">Heres how it works...</h2>
+                    <h2 className={`${rambla.className} italic text-2xl sm:text-3xl text-gray-200`}>Heres how it works...</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3">
                         {
                             imgData.map(data =>

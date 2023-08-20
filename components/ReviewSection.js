@@ -3,6 +3,7 @@ import img1 from "../public/assets/review-image/marissa.jpg"
 import img2 from "../public/assets/review-image/charlie.jpg"
 import img3 from "../public/assets/review-image/marie.jpg"
 import img4 from "../public/assets/review-image/freddy.jpg"
+import { rambla } from "@/pages";
 
 export default function ReviewSection() {
     const reviewData = [
@@ -15,7 +16,7 @@ export default function ReviewSection() {
         <section className="bg-gradient-to-b from-gray-900 lg:py-10 relative to-blue-900">
             <div className="container mx-auto px-4 relative">
                 <div className="content-center flex flex-col py-10 space-y-10 text-center">
-                    <h2 className="italic font-semibold text-2xl sm:text-3xl text-gray-200">
+                    <h2 className={`${rambla.className} italic text-2xl sm:text-3xl text-gray-200`}>
                         What are people saying...
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2">

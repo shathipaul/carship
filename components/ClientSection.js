@@ -3,6 +3,7 @@ import img1 from "../public/assets/company-logo/car shipping visit from trucar.p
 import img2 from "../public/assets/company-logo/car shipping come from ebay.png"
 import img3 from "../public/assets/company-logo/car shipping arrive from autotrader.png"
 import img4 from "../public/assets/company-logo/car shipping on cars.png"
+import { rambla } from "@/pages";
 
 export default function ClientSection() {
     const imgData = [
@@ -16,7 +17,7 @@ export default function ClientSection() {
             <div className="container mx-auto px-4 relative">
                 <div className="flex flex-col py-10 space-y-10">
                     <div className="text-center text-gray-400 text-xs sm:text-base">
-                        <span className="font-semibold italic text-sm sm:text-lg letter-spacing">
+                        <span className={`${rambla.className} italic text-sm sm:text-lg letter-spacing`}>
                             carship {' '}
                         </span>
                         <span>

@@ -1,9 +1,11 @@
+import { rambla } from "@/pages";
+
 export default function WhySection() {
     return (
         <section className="bg-black lg:py-10 relative">
             <div className="container mx-auto px-4 relative">
                 <div className="content-center flex flex-col py-10 space-y-2 text-center">
-                    <h2 className="italic font-semibold text-2xl sm:text-3xl text-pink-700">
+                    <h2 className={`${rambla.className} italic text-2xl sm:text-3xl text-pink-700`}>
                         But why choose carship?
                     </h2>
                     <div className="leading-snug sm:leading-normal px-2 sm:px-5 md:px-10 lg:px-28 xl:px-44 2xl:px-60">

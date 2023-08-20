@@ -8,11 +8,11 @@ import ReviewSection from '@/components/ReviewSection'
 import ServiceSection from '@/components/ServicesSection'
 import VideoSection from '@/components/VideoSection'
 import WhySection from '@/components/WhySection'
-import { Roboto } from 'next/font/google'
+import { Rambla } from 'next/font/google'
 import Head from 'next/head'
 
-const roboto = Roboto({
-  weight: ['400', '500', '700'],
+export const rambla = Rambla({
+  weight: ['700'],
   style: ['normal', 'italic'],
   subsets: ['latin'],
   display: 'swap',
@@ -29,7 +29,7 @@ export default function Home() {
         />
       </Head>
       <main
-        className={`bg-black font-sans pt-5 text-white ${roboto.className}`}
+        className={`bg-black font-sans pt-5 text-white `}
       >
         <Navbar />
         <Header />

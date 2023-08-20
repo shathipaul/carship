@@ -3,18 +3,39 @@ import Navbar from "@/components/Navbar";
 import FormOne from "@/components/formSections.js/FormOne";
 import FormThree from "@/components/formSections.js/FormThree";
 import FormTwo from "@/components/formSections.js/FormTwo";
-
+import { useState } from "react";
 
 export default function Form() {
+    const [step, setStep] = useState(1);
+    const [formData, setFormData] = useState({})
+
+    const nextStep = () => setStep(step + 1);
+    const prevStep = () => setStep(step - 1);
+
+    if (formData.confirm) {
+        console.log('submit the form')
+    }
+
     return (
         <div div className="text-white">
             <Navbar />
             <section className="bg-gradient-to-b from-black p-2 pb-10 relative to-blue-900">
-                <FormOne />
-                <FormTwo />
-                <FormThree />
+                <div className="container mx-auto relative">
+                    {step === 1 && <FormOne
+                        formData={formData}
+                        setFormData={setFormData}
+                        onNext={nextStep} />}
+                    {step === 2 && <FormTwo
+                        formData={formData}
+                        setFormData={setFormData}
+                        onNext={nextStep}
+                        onPrev={prevStep} />}
+                    {step === 3 && <FormThree
+                        formData={formData}
+                        setFormData={setFormData}
+                        onPrev={prevStep} />}
+                </div>
             </section>
-
             <Footer />
         </div>
     )

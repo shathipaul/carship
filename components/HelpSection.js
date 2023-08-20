@@ -1,3 +1,5 @@
+import { rambla } from "@/pages"
+
 export default function HelpSection() {
     const helpData = [
         { id: 1, title: 'How does car shipping work?', text: ' To ship a personally owned vehicle, you will almost always book with a nationwide broker who has access to a network of carriers. Many carriers are small companies running the same route back and forth. The brokers job is to monitor routes and seasonal rates, providing you with a competitive price that will get your vehicle shipped on-time. The broker will list your shipment on a load board where carriers go to search and fill their trucks.' },
@@ -9,7 +11,7 @@ export default function HelpSection() {
         <section id="help" className="bg-gradient-to-b from-black relative to-gray-800 scroll-margin">
             <div className="container relative mx-auto">
                 <div className="flex flex-col text-center content-center space-y-8 mt-8 text-gray-400 p-5">
-                    <h3 className="text-2xl font-semibold text-pink-700">
+                    <h3 className={`${rambla.className} text-2xl text-pink-700`}>
                         Help with Car Shipping
                     </h3>
                     {

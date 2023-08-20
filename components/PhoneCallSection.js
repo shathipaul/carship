@@ -5,6 +5,7 @@ import img3 from "../public/assets/phone-image/Sakaem Logistics.png"
 import img4 from "../public/assets/phone-image/Travelers Auto Transport.png"
 import img5 from "../public/assets/phone-image/Car-Go Auto Transport.png"
 import img6 from "../public/assets/phone-image/Cavalier Auto Transport.png"
+import { rambla } from "@/pages";
 
 export default function PhoneCallSection() {
     const phoneData = [
@@ -19,7 +20,7 @@ export default function PhoneCallSection() {
         <section id="phone" className="bg-black relative scroll-margin">
             <div className="container mx-auto px-4 relative">
                 <div className="flex flex-col py-10 space-y-10 text-center">
-                    <h2 className="italic font-semibold text-2xl sm:text-3xl text-gray-200">
+                    <h2 className={`${rambla.className} italic text-2xl sm:text-3xl text-gray-200`}>
                         Call transporters directly...
                     </h2>
                     <div className="flex flex-wrap flex-auto justify-center">
