@@ -1,13 +1,26 @@
 import Link from "next/link";
+import { useState } from "react";
 import { Typewriter } from "react-simple-typewriter";
 
 export default function Header() {
+    const [isBouncing, setBouncing] = useState(false);
+
+    const handleButtonClick = () => {
+        setBouncing(true);
+
+        // After a delay, reset the bouncing state
+        setTimeout(() => {
+            setBouncing(false);
+        }, 1000 * 3); // Reset after 3 seconds (3 bounces)
+    };
+
+
     return (
         <header className="bg-gradient-to-b from-black p-2 pb-16 pt-10 sm:pt-14 md:pt-16 lg:pt-24 relative to-blue-900 via-gray-900">
             <div className="container mx-auto relative">
                 <div className="content-center flex flex-col mt-14 space-y-14 text-center">
                     <div className="self-center">
-                        <h1 className="text-4xl sm:text-6xl lg:text-7xl">
+                        <h1 className="font-bold text-4xl sm:text-6xl lg:text-7xl">
                             The best way to
                             <br />
                             <span className="bg-clip-text bg-gradient-to-r from-green-400 italic text-transparent to-blue-600">
@@ -49,7 +62,7 @@ export default function Header() {
                     </div>
                     <div className="justify-center p-5 self-center">
                         <Link href={'/form'}>
-                            <button className="animate-bounce bg-pink-700 hover:bg-pink-800 px-5 sm:px-6 py-3 sm:py-5 rounded shadow-md text-xl sm:text-2xl animated-button">
+                            <button className="bg-pink-700 hover:bg-pink-800 px-5 sm:px-6 py-3 sm:py-5 rounded shadow-md text-xl sm:text-2xl animate-bounce-btn">
                                 Calculate Your Rate
                             </button>
                         </Link>

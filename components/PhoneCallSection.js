@@ -16,10 +16,10 @@ export default function PhoneCallSection() {
         { id: 6, imgUrl: img6, text: '10 years transporting vehicles has put us at the forefront of the car shipping industry. Cavalier is a 5-Star Rated company.', phone: '(866) 580-8865', title: 'MOST PERSONALIZED SERVICE' },
     ]
     return (
-        <section className="bg-black relative">
+        <section id="phone" className="bg-black relative scroll-margin">
             <div className="container mx-auto px-4 relative">
                 <div className="flex flex-col py-10 space-y-10 text-center">
-                    <h2 className="italic text-2xl sm:text-3xl text-gray-200">
+                    <h2 className="italic font-semibold text-2xl sm:text-3xl text-gray-200">
                         Call transporters directly...
                     </h2>
                     <div className="flex flex-wrap flex-auto justify-center">
@@ -38,7 +38,7 @@ export default function PhoneCallSection() {
                                 </div>
                                 <div className="h-40 p-2">
                                     <div className="bg-gray-100 h-full p-2 relative shadow-inner">
-                                        <div className="leading-tight text-black text-sm tracking-tight">
+                                        <div className="leading-tight text-black text-sm letter-spacing">
                                             {data.text}
                                         </div>
                                         <div className="absolute bottom-4 mx-auto w-full -ml-2">

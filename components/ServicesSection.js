@@ -13,7 +13,7 @@ export default function ServiceSection() {
         <section className="bg-gradient-to-b from-blue-900 lg:py-10 relative to-gray-900">
             <div className="container mx-auto px-4 relative">
                 <div className="content-center flex flex-col py-10 space-y-10 text-center">
-                    <h2 className="italic text-2xl sm:text-3xl text-gray-200">Heres how it works...</h2>
+                    <h2 className="italic font-semibold text-2xl sm:text-3xl text-gray-200">Heres how it works...</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3">
                         {
                             imgData.map(data =>

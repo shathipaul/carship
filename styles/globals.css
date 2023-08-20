@@ -4,8 +4,6 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -18,11 +16,16 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif, BlinkMacSystemFont, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", Bangla1064, sans-serif;
 
+}
+
+.scroll-margin {
+  scroll-margin-top: 32px;
+}
+
+.scroll-margin-video {
+  scroll-margin-top: 38px;
 }
 
 .letter-spacing {
@@ -37,6 +40,29 @@ body {
   line-height: 1.25;
 }
 
-.font-carship {
-  font-family: Rambla, Bangla630, sans-serif;
+.font-custom {
+  font-family: Rambla, sans-serif;
+  font-weight: 600;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25%,
+  75% {
+    transform: translateY(-20px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+}
+
+.animate-bounce-btn {
+  animation: bounce 2s 3;
+  animation-fill-mode: both;
 }

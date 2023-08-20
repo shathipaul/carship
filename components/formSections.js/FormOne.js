@@ -4,7 +4,7 @@ export default function FormOne() {
             <div className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
                 <div className="self-center">
                     <h4 className="text-2xl md:text-3xl lg:text-4xl">
-                        <span className="bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
+                        <span className="font-bold bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
                             Calculate Shipping Rates
                         </span>
                     </h4>
@@ -25,43 +25,43 @@ export default function FormOne() {
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 Where is your vehicle now?
                             </label>
-                            <select
+                            {/* <select
                                 id="year"
                                 className="bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
                                 <option value={null}>Select city:</option>
                                 <option value="2023">New York, NY</option>
                                 <option value="2023">Chicago, IL</option>
                                 <option value="2023">California, MD</option>
-                            </select>
-                            {/* <input
+                            </select> */}
+                            <input
                                 id="from"
                                 className=" bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
-                            /> */}
+                            />
                         </div>
                         <div className="relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 WHERE ARE YOU SHIPPING TO?
                             </label>
-                            <select
+                            {/* <select
                                 id="year"
                                 className="bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
                                 <option value={null}>Select city:</option>
                                 <option value="2023">New York, NY</option>
                                 <option value="2023">Chicago, IL</option>
                                 <option value="2023">California, MD</option>
-                            </select>
-                            {/* <input
+                            </select> */}
+                            <input
                                 id="to"
                                 className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
-                            /> */}
+                            />
                         </div>
                     </div>
 
                 </div>
                 <div className="flex justify-center relative self-center space-x-5 w-full">
-                    <button className="bg-gradient-to-r font-carship from-green-400 hover:from-pink-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-600 hover:to-pink-700 w-36 lg:w-44">
+                    <button className="bg-gradient-to-r font-custom from-green-400 hover:from-pink-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-600 hover:to-pink-700 w-36 lg:w-44">
                         Continue »
                     </button>
                 </div>

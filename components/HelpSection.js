@@ -6,10 +6,10 @@ export default function HelpSection() {
         { id: 4, title: 'Why should I use carship.com?', text: ' The authority to operate within the car shipping industry is managed by the USDOT. However, like many industries, there are a lot of companies who operate without proper authority. The companies youll find here on carship are fully licensed and bonded/ insured.Scammers will give you low - ball pricing, ask for more money later, and when there are issues or vehicle damage you will have no recourse.Avoid this headache, and pick carship if you want your vehicle transported professionally for a fair price.' },
     ]
     return (
-        <section className="bg-gradient-to-b from-black relative to-gray-800">
+        <section id="help" className="bg-gradient-to-b from-black relative to-gray-800 scroll-margin">
             <div className="container relative mx-auto">
                 <div className="flex flex-col text-center content-center space-y-8 mt-8 text-gray-400 p-5">
-                    <h3 className="text-2xl text-pink-700">
+                    <h3 className="text-2xl font-semibold text-pink-700">
                         Help with Car Shipping
                     </h3>
                     {

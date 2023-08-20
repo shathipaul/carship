@@ -3,7 +3,7 @@ export default function FormThree() {
         <div className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
             <div className="self-center">
                 <h4 className="text-2xl md:text-3xl lg:text-4xl">
-                    <span className="bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
+                    <span className="font-bold bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
                         Perfect. Youre almost done!
                     </span>
                 </h4>
@@ -66,10 +66,10 @@ export default function FormThree() {
 
             </div>
             <div className="flex justify-center relative self-center space-x-5 w-full">
-                <button className="bg-gray-500 hover:bg-gray-600 font-carship italic px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl w-36 lg:w-44">
+                <button className="bg-gray-500 hover:bg-gray-600 font-custom italic px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl w-36 lg:w-44">
                     « Back
                 </button>
-                <button className="bg-gradient-to-r font-carship from-green-400 hover:from-pink-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-600 hover:to-pink-700 w-36 lg:w-44">
+                <button className="bg-gradient-to-r font-custom from-green-400 hover:from-pink-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-600 hover:to-pink-700 w-36 lg:w-44">
                     Get Rates »
                 </button>
             </div>
