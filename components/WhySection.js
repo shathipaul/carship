@@ -1,4 +1,5 @@
 import { rambla } from "@/pages";
+import Link from "next/link";
 
 export default function WhySection() {
     return (
@@ -22,9 +23,11 @@ export default function WhySection() {
                         - Daniel Wright, carship.com
                     </div>
                     <div className="pt-5">
-                        <button className="bg-black hover:bg-pink-900 border-2 border-pink-700 duration-150 ease-in-out px-5 py-3 rounded hover:scale-105 shadow text-lg text-pink-700 hover:text-white transform">
-                            Im ready. Lets go!
-                        </button>
+                        <Link href={'/form'}>
+                            <button className="bg-black hover:bg-pink-900 border-2 border-pink-700 duration-150 ease-in-out px-5 py-3 rounded hover:scale-105 shadow text-lg text-pink-700 hover:text-white transform">
+                                Im ready. Lets go!
+                            </button>
+                        </Link>
                     </div>
                 </div>
             </div>

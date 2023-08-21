@@ -14,6 +14,7 @@ export default function Form() {
 
     if (formData.confirm) {
         console.log('submit the form')
+        console.log(formData)
     }
 
     return (
