@@ -2,7 +2,7 @@ import { rambla } from "@/pages";
 import { useForm } from "react-hook-form";
 
 export default function FormThree({ onPrev, setFormData }) {
-    const { register, handleSubmit, reset, formState: { isSubmitting, isDirty, isValid } } = useForm({ mode: "onChange" });
+    const { register, handleSubmit, reset, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
         reset()

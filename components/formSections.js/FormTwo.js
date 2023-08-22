@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const [carData, setCarData] = useState([])
-    const { register, handleSubmit, formState: { isSubmitting, isDirty, isValid } } = useForm({ mode: "onChange" });
+    const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
         onNext()

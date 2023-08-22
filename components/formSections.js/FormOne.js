@@ -1,11 +1,9 @@
 import { rambla } from "@/pages";
-import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 export default function FormOne({ onNext, setFormData }) {
-    const [location, setLocation] = useState()
-    const { register, handleSubmit, formState: { isSubmitting, isDirty, isValid } } = useForm({ mode: "onChange" });
+    const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
         onNext()
@@ -13,19 +11,28 @@ export default function FormOne({ onNext, setFormData }) {
     }
 
     useEffect(() => {
-        async function fetchData() {
-            try {
-                const response = await axios.get('https://maps.googleapis.com/maps/api/geocode/json?address=92102&key=AIzaSyAzrG9qiUtiVCDXdGGZnhtwV_XLy1ImrU0');
-                setLocation(response.data.Results);
-            } catch (error) {
-                console.error('Error fetching data:', error);
-            }
-        }
-
-        fetchData();
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap`;
+        script.async = true;
+        script.onload = () => {
+            initialize('suggestStateFrom');
+            initialize('suggestStateTo');
+        };
+        document.body.appendChild(script);
     }, []);
 
-    console.log(location)
+    const initialize = (inputId) => {
+        const input = document.getElementById(inputId);
+        const autocomplete = new google.maps.places.Autocomplete(input, {
+            componentRestrictions: { country: 'us' },
+            types: ['(regions)', 'postal_code']
+        });
+
+        autocomplete.addListener('place_changed', function () {
+            const place = autocomplete.getPlace();
+        });
+    };
+
     return (
         <>
             <form
@@ -48,24 +55,20 @@ export default function FormOne({ onNext, setFormData }) {
                     </div>
                 </div>
 
+
                 <div className="bg-gray-300 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
                     <div className="grid grid-cols-1">
                         <div className="mb-5 lg:mb-10 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 Where is your vehicle now?
                             </label>
-                            {/* <select
-                                id="year"
-                                className="bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
-                                <option value={null}>Select city:</option>
-                                <option value="2023">New York, NY</option>
-                                <option value="2023">Chicago, IL</option>
-                                <option value="2023">California, MD</option>
-                            </select> */}
+
                             <input
                                 {...register("shippingFrom", { required: true })}
-                                id="shippingFrom"
+                                id="suggestStateFrom"
                                 type="text"
+                                size="50"
+                                autoComplete="on"
                                 className=" bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
                             />
@@ -74,19 +77,14 @@ export default function FormOne({ onNext, setFormData }) {
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 WHERE ARE YOU SHIPPING TO?
                             </label>
-                            {/* <select
-                                id="year"
-                                className="bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
-                                <option value={null}>Select city:</option>
-                                <option value="2023">New York, NY</option>
-                                <option value="2023">Chicago, IL</option>
-                                <option value="2023">California, MD</option>
-                            </select> */}
+
                             <input
                                 {...register("shippingTo", { required: true })}
-                                id="shippingTo"
+                                id="suggestStateTo"
                                 type="text"
-                                className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
+                                size="50"
+                                autoComplete="on"
+                                className=" bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
                             />
                         </div>
