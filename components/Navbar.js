@@ -6,7 +6,7 @@ import { rambla } from '@/pages';
 export default function Navbar() {
     return (
         <nav className="bg-black bg-opacity-90 p-2 sticky top-0 z-50">
-            <div className="container grid grid-cols-3">
+            <div className="container grid grid-cols-3 mx-auto">
                 <div className={`${rambla.className} italic text-4xl letter-spacing font-custom`}>
                     carship
                 </div>

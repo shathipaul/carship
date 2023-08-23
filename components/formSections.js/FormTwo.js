@@ -3,7 +3,12 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
+let vehicleYearsArr = []
+
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
+    const [vehicleMakeArr, setVehicleMakeArr] = useState([])
+    const [vehicleModelArr, setVehicleModelArr] = useState([])
+
     const [carData, setCarData] = useState([])
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
@@ -12,20 +17,67 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         setFormData((prevData) => ({ ...prevData, ...data }))
     }
 
+    // useEffect(() => {
+    //     async function fetchData() {
+    //         try {
+    //             const response = await axios.get('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json');
+    //             setCarData(response.data.Results);
+    //         } catch (error) {
+    //             console.error('Error fetching data:', error);
+    //         }
+    //     }
+
+    //     fetchData();
+    // }, []);
+
     useEffect(() => {
-        async function fetchData() {
-            try {
-                const response = await axios.get('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json');
-                setCarData(response.data.Results);
-            } catch (error) {
-                console.error('Error fetching data:', error);
+        async function getManufacturesData() {
+            if (vehicleMakeArr?.length) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
+            const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmanufacturers?format=json&page=');
+
+            if (response.ok) {
+                const data = await response.json();
+                // console.log(data)
+
+                const companiesList = [...new Set(data.Results.map(a => a.Mfr_CommonName).filter(a => a != null))]
+
+                // console.log({ companiesList })
+                setVehicleMakeArr([...new Set([...vehicleMakeArr, ...companiesList])])
+            } else {
+                const errorData = await response.json();
+                console.error('Error:', errorData);
             }
         }
 
-        fetchData();
-    }, []);
+        getManufacturesData()
+    }, [])
 
-    // console.log(carData)
+    useEffect(() => {
+        for (var i = new Date().getUTCFullYear(); i >= 1980; i--) {
+            vehicleYearsArr.push(i.toString())
+        }
+    }, [])
+
+
+    const onVehicleMakeSelect = async (make) => {
+        var arr = []
+        arr.loading = true
+        setVehicleModelArr(arr)
+        const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformakeyear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(formData("vehicleYear"))}?format=json`);
+
+        if (response.ok) {
+            const data = await response.json();
+            const modelsList = [...new Set(data.Results.map(a => a.Model_Name).filter(a => a != null))]
+            console.log("Models for " + make + ":", modelsList)
+            setVehicleModelArr(modelsList)
+        } else {
+            const errorData = await response.json();
+            console.error('Error:', errorData);
+        }
+    }
+
+    console.log(vehicleModelArr)
+    // console.log(vehicleMakeArr)
     return (
         <>
             <form
@@ -54,23 +106,25 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 What Type of Vehicle?
                             </label>
                             <select
-                                {...register("year", { required: true })}
-                                id="year"
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
+                                {...register("vehicleYear", { required: true })}
+                                id="vehicleYear"
+                                autocomplete={vehicleYearsArr}
+                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Year:</option>
-                                <option value="2023">2023</option>
-                                <option value="2022">2022</option>
-                                <option value="2021">2021</option>
+                                {
+                                    vehicleYearsArr?.map((year, index) => <option key={index} value={year}>{year}</option>)
+                                }
                             </select>
                         </div>
                         <div className="mb-2 lg:mb-4 relative">
                             <select
-                                {...register("vehicleName", { required: true })}
-                                id="vehicleName"
+                                {...register("vehicleMake", { required: true })}
+                                id="vehicleMake"
+                                autocomplete={vehicleMakeArr}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Make:</option>
                                 {
-                                    carData.map(e => <option key={e.MakeId} value={e.MakeName}>{e.MakeName}</option>)
+                                    vehicleMakeArr?.map((vehicle, index) => <option key={index} value={vehicle}>{vehicle}</option>)
                                 }
                             </select>
                         </div>
@@ -78,14 +132,12 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <select
                                 {...register("vehicleModel", { required: true })}
                                 id="vehicleModel"
+                                autocomplete={vehicleModelArr}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Model:</option>
-                                <option value="Integra">Integra</option>
-                                <option value="MDX">MDX</option>
-                                <option value="NSX">NSX</option>
-                                <option value="RDX">RDX</option>
-                                <option value="TLX">TLX</option>
-                                <option value="Other">Other</option>
+                                {
+                                    vehicleModelArr?.map((model, index) => <option key={index} value={model}>{model}</option>)
+                                }
                             </select>
                         </div>
                         <div className="mb-5 lg:mb-10 relative">

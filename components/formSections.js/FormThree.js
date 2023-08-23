@@ -78,7 +78,7 @@ export default function FormThree({ onPrev, setFormData }) {
                             <input
                                 {...register("phone", { required: true })}
                                 id="phone"
-                                type="phone"
+                                type="tel"
                                 className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="(000) 000-0000"
                             />

@@ -65,3 +65,7 @@ body {
   animation: bounce 2s 3;
   animation-fill-mode: forwards;
 }
+
+/* .pac-container {
+  display: none;
+} */

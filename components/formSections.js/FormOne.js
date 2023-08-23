@@ -14,22 +14,20 @@ export default function FormOne({ onNext, setFormData }) {
         const script = document.createElement('script');
         script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap`;
         script.async = true;
-        script.onload = () => {
-            initialize('suggestStateFrom');
-            initialize('suggestStateTo');
-        };
+        script.onload = initialize;
         document.body.appendChild(script);
     }, []);
 
-    const initialize = (inputId) => {
-        const input = document.getElementById(inputId);
+    const initialize = () => {
+        const input = document.getElementById('searchTextField');
         const autocomplete = new google.maps.places.Autocomplete(input, {
             componentRestrictions: { country: 'us' },
-            types: ['(regions)', 'postal_code']
+            types: ['(regions)']
         });
 
         autocomplete.addListener('place_changed', function () {
             const place = autocomplete.getPlace();
+            console.log(place)
         });
     };
 
@@ -56,6 +54,7 @@ export default function FormOne({ onNext, setFormData }) {
                 </div>
 
 
+
                 <div className="bg-gray-300 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
                     <div className="grid grid-cols-1">
                         <div className="mb-5 lg:mb-10 relative">
@@ -65,13 +64,14 @@ export default function FormOne({ onNext, setFormData }) {
 
                             <input
                                 {...register("shippingFrom", { required: true })}
-                                id="suggestStateFrom"
+                                id="searchTextField"
                                 type="text"
                                 size="50"
                                 autoComplete="on"
                                 className=" bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
                             />
+
                         </div>
                         <div className="relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
