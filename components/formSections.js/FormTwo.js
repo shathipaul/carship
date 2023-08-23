@@ -12,37 +12,28 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const [carData, setCarData] = useState([])
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
+    const [page, setPage] = useState(1)
+    const [selectedYear, setSelectedYear] = useState(0)
+
     const onSubmit = data => {
         onNext()
         setFormData((prevData) => ({ ...prevData, ...data }))
     }
 
-    // useEffect(() => {
-    //     async function fetchData() {
-    //         try {
-    //             const response = await axios.get('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json');
-    //             setCarData(response.data.Results);
-    //         } catch (error) {
-    //             console.error('Error fetching data:', error);
-    //         }
-    //     }
-
-    //     fetchData();
-    // }, []);
-
     useEffect(() => {
         async function getManufacturesData() {
-            if (vehicleMakeArr?.length) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
-            const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmanufacturers?format=json&page=');
+            if (page >= 3) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
+            const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmanufacturers?format=json&page=' + page);
 
             if (response.ok) {
                 const data = await response.json();
-                // console.log(data)
+                console.log(data)
 
                 const companiesList = [...new Set(data.Results.map(a => a.Mfr_CommonName).filter(a => a != null))]
 
-                // console.log({ companiesList })
+                console.log({ companiesList })
                 setVehicleMakeArr([...new Set([...vehicleMakeArr, ...companiesList])])
+                setPage(page + 1)
             } else {
                 const errorData = await response.json();
                 console.error('Error:', errorData);
@@ -50,7 +41,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         }
 
         getManufacturesData()
-    }, [])
+    }, [page])
 
     useEffect(() => {
         for (var i = new Date().getUTCFullYear(); i >= 1980; i--) {
@@ -63,7 +54,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         var arr = []
         arr.loading = true
         setVehicleModelArr(arr)
-        const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformakeyear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(formData("vehicleYear"))}?format=json`);
+        const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformakeyear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(selectedYear)}?format=json`);
 
         if (response.ok) {
             const data = await response.json();
@@ -108,11 +99,16 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <select
                                 {...register("vehicleYear", { required: true })}
                                 id="vehicleYear"
-                                autocomplete={vehicleYearsArr}
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                value={selectedYear}
+                                onChange={(e) => setSelectedYear(e.target.value)}
+                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                            >
                                 <option value={null}>Select Year:</option>
                                 {
-                                    vehicleYearsArr?.map((year, index) => <option key={index} value={year}>{year}</option>)
+                                    vehicleYearsArr?.map((year, index) => (<option
+                                        key={index}
+                                        value={year}
+                                    >{year}</option>))
                                 }
                             </select>
                         </div>
@@ -121,10 +117,14 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 {...register("vehicleMake", { required: true })}
                                 id="vehicleMake"
                                 autocomplete={vehicleMakeArr}
+                                onChange={(e) => onVehicleMakeSelect(e.target.value)}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Make:</option>
                                 {
-                                    vehicleMakeArr?.map((vehicle, index) => <option key={index} value={vehicle}>{vehicle}</option>)
+                                    vehicleMakeArr?.map((vehicle, index) => <option
+                                        key={index}
+                                        value={vehicle}
+                                    >{vehicle}</option>)
                                 }
                             </select>
                         </div>

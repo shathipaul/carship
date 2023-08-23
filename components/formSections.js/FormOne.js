@@ -27,7 +27,7 @@ export default function FormOne({ onNext, setFormData }) {
 
         autocomplete.addListener('place_changed', function () {
             const place = autocomplete.getPlace();
-            console.log(place)
+            // console.log(place)
         });
     };
 
@@ -53,10 +53,9 @@ export default function FormOne({ onNext, setFormData }) {
                     </div>
                 </div>
 
-
-
                 <div className="bg-gray-300 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
                     <div className="grid grid-cols-1">
+
                         <div className="mb-5 lg:mb-10 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 Where is your vehicle now?
@@ -80,7 +79,7 @@ export default function FormOne({ onNext, setFormData }) {
 
                             <input
                                 {...register("shippingTo", { required: true })}
-                                id="suggestStateTo"
+                                id="searchTextField"
                                 type="text"
                                 size="50"
                                 autoComplete="on"

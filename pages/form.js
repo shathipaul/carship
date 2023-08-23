@@ -3,7 +3,6 @@ import Navbar from "@/components/Navbar";
 import FormOne from "@/components/formSections.js/FormOne";
 import FormThree from "@/components/formSections.js/FormThree";
 import FormTwo from "@/components/formSections.js/FormTwo";
-import axios from "axios";
 import { useState } from "react";
 
 export default function Form() {
@@ -29,18 +28,7 @@ export default function Form() {
         console.log(formData)
     }
 
-    // if (formData.confirm) {
-    //     axios.post("http://localhost:5000/users", formData, {
-    //         headers: {
-    //             'Accept': 'application/json',
-    //             "content-type": "application/json"
-    //         }
-    //     })
-    //         .then(response => console.log(response.data))
-    //         .catch(error => console.log(error));
-    // }
-
-    console.log(formData)
+    // console.log(formData)
 
     return (
         <div div className="text-white">
