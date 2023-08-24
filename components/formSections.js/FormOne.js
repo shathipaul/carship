@@ -39,95 +39,95 @@ export default function FormOne({ onNext, setFormData }, props) {
     };
 
 
-    useEffect(() => {
-        if (!window.google) {
-            console.warn("Places API failed to load.");
-            return;
-        }
-
-        autoCompleteRef.current = new window.google.maps.places.Autocomplete(
-            autoCompleteRef.current, // Use autoCompleteRef as input
-            options
-        );
-
-        autoCompleteRef.current.addListener("place_changed", async function () {
-            const place = await autoCompleteRef.current.getPlace();
-            setError("");
-
-            if (!place || !place.address_components) {
-                return;
-            }
-            setLocalText("")
-            props.onChange({ target: { value: "" } })
-
-            const getCity = (formatted_address) => {
-                const addressSegments = formatted_address.split(",")
-                const stateSegment = addressSegments.map((v, index) => {
-                    return { value: v, index: index }
-                }).find(v => v.value.trim().startsWith(state))
-
-                if (stateSegment)
-                    return addressSegments[stateSegment.index - 1].trim()
-                else
-                    return false
-
-            }
-            console.log({ place });
-            let postalCode = place.address_components.find(value => value.short_name.length == 5 && !isNaN(parseInt(value.short_name)))?.short_name
-            const name = place.name
-
-            const state = place.address_components.find(value => (value.short_name.length == 2) && (value.short_name.toUpperCase() == value.short_name))?.short_name
-            let city = getCity(place.formatted_address)
-            if (!city) city = place.address_components[place.address_components.map(a => a.short_name).indexOf("US") - 1].long_name
-
-            const sendOutput = () => {
-                if (!postalCode) { setError("Please type a valid ZIP code."); return props.onChange({ target: { value: "" } }) }
-                if (!name) { setError("Couldn't obtain place name."); return props.onChange({ target: { value: "" } }) }
-                if (!city) { setError("Couldn't obtain city name."); return props.onChange({ target: { value: "" } }) }
-                if (!state) { setError("Couldn't obtain state name."); return props.onChange({ target: { value: "" } }) }
-
-                console.log("postal: ", postalCode, "\n", "place: ", name, "\n", "city: ", city, "\n", "state: ", state)
-                const outputText = `${name} (${city} - ${state} - ${postalCode})`
-                setLocalText(outputText)
-                props.onChange({ target: { value: outputText } })
-            }
-            if (postalCode && city) return sendOutput()
-
-            GetLatlong(place.formatted_address, async (lat, lng) => {
-                console.log("Coords: ", { lat, lng })
-                const result = await (await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo`)).json()
-                console.log("Reverse geocode result: ", result.results[0].formatted_address)
-
-                postalCode = result.results[0].formatted_address.split(" ").map(v => v.replaceAll(",", "")).find(value => value.length == 5 && !isNaN(parseInt(value)))
-                sendOutput()
-            })
-
-        });
-    }, []);
-
-
-
-
     // useEffect(() => {
-    //     const script = document.createElement('script');
-    //     script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap`;
-    //     script.async = true;
-    //     script.onload = initialize;
-    //     document.body.appendChild(script);
+    //     if (!window.google) {
+    //         console.warn("Places API failed to load.");
+    //         return;
+    //     }
+
+    //     autoCompleteRef.current = new window.google.maps.places.Autocomplete(
+    //         autoCompleteRef.current, // Use autoCompleteRef as input
+    //         options
+    //     );
+
+    //     autoCompleteRef.current.addListener("place_changed", async function () {
+    //         const place = await autoCompleteRef.current.getPlace();
+    //         setError("");
+
+    //         if (!place || !place.address_components) {
+    //             return;
+    //         }
+    //         setLocalText("")
+    //         props.onChange({ target: { value: "" } })
+
+    //         const getCity = (formatted_address) => {
+    //             const addressSegments = formatted_address.split(",")
+    //             const stateSegment = addressSegments.map((v, index) => {
+    //                 return { value: v, index: index }
+    //             }).find(v => v.value.trim().startsWith(state))
+
+    //             if (stateSegment)
+    //                 return addressSegments[stateSegment.index - 1].trim()
+    //             else
+    //                 return false
+
+    //         }
+    //         console.log({ place });
+    //         let postalCode = place.address_components.find(value => value.short_name.length == 5 && !isNaN(parseInt(value.short_name)))?.short_name
+    //         const name = place.name
+
+    //         const state = place.address_components.find(value => (value.short_name.length == 2) && (value.short_name.toUpperCase() == value.short_name))?.short_name
+    //         let city = getCity(place.formatted_address)
+    //         if (!city) city = place.address_components[place.address_components.map(a => a.short_name).indexOf("US") - 1].long_name
+
+    //         const sendOutput = () => {
+    //             if (!postalCode) { setError("Please type a valid ZIP code."); return props.onChange({ target: { value: "" } }) }
+    //             if (!name) { setError("Couldn't obtain place name."); return props.onChange({ target: { value: "" } }) }
+    //             if (!city) { setError("Couldn't obtain city name."); return props.onChange({ target: { value: "" } }) }
+    //             if (!state) { setError("Couldn't obtain state name."); return props.onChange({ target: { value: "" } }) }
+
+    //             console.log("postal: ", postalCode, "\n", "place: ", name, "\n", "city: ", city, "\n", "state: ", state)
+    //             const outputText = `${name} (${city} - ${state} - ${postalCode})`
+    //             setLocalText(outputText)
+    //             props.onChange({ target: { value: outputText } })
+    //         }
+    //         if (postalCode && city) return sendOutput()
+
+    //         GetLatlong(place.formatted_address, async (lat, lng) => {
+    //             console.log("Coords: ", { lat, lng })
+    //             const result = await (await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo`)).json()
+    //             console.log("Reverse geocode result: ", result.results[0].formatted_address)
+
+    //             postalCode = result.results[0].formatted_address.split(" ").map(v => v.replaceAll(",", "")).find(value => value.length == 5 && !isNaN(parseInt(value)))
+    //             sendOutput()
+    //         })
+
+    //     });
     // }, []);
 
-    // const initialize = () => {
-    //     const input = document.getElementById('searchTextField');
-    //     const autocomplete = new google.maps.places.Autocomplete(input, {
-    //         componentRestrictions: { country: 'us' },
-    //         types: ['(regions)']
-    //     });
 
-    //     autocomplete.addListener('place_changed', function () {
-    //         const place = autocomplete.getPlace();
-    //         // console.log(place)
-    //     });
-    // };
+
+
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap`;
+        script.async = true;
+        script.onload = initialize;
+        document.body.appendChild(script);
+    }, []);
+
+    const initialize = () => {
+        const input = document.getElementById('searchTextField');
+        const autocomplete = new google.maps.places.Autocomplete(input, {
+            componentRestrictions: { country: 'us' },
+            types: ['(regions)']
+        });
+
+        autocomplete.addListener('place_changed', function () {
+            const place = autocomplete.getPlace();
+            // console.log(place)
+        });
+    };
 
     return (
         <>
@@ -174,7 +174,7 @@ export default function FormOne({ onNext, setFormData }, props) {
                                 placeholder="ZIP or Address"
                             /> */}
 
-                            <Location />
+                            {/* <Location /> */}
 
                             <input
                                 {...register("shippingFrom", { required: true })}
