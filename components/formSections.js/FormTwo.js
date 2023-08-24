@@ -1,19 +1,18 @@
 import { rambla } from "@/pages";
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
-let vehicleYearsArr = []
+let vehicleYearsArr = [];
 
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
-    const [vehicleMakeArr, setVehicleMakeArr] = useState([])
-    const [vehicleModelArr, setVehicleModelArr] = useState([])
+    const [page, setPage] = useState(1);
+    const [selectedYear, setSelectedYear] = useState(null);
+    const [selectedMake, setSelectedMake] = useState(null);
+    const [selectedModel, setSelectedModel] = useState(null);
+    const [vehicleMakeArr, setVehicleMakeArr] = useState([]);
+    const [vehicleModelArr, setVehicleModelArr] = useState([]);
 
-    const [carData, setCarData] = useState([])
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
-
-    const [page, setPage] = useState(1)
-    const [selectedYear, setSelectedYear] = useState(0)
 
     const onSubmit = data => {
         onNext()
@@ -49,7 +48,6 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         }
     }, [])
 
-
     const onVehicleMakeSelect = async (make) => {
         var arr = []
         arr.loading = true
@@ -67,8 +65,6 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         }
     }
 
-    console.log(vehicleModelArr)
-    // console.log(vehicleMakeArr)
     return (
         <>
             <form
@@ -100,6 +96,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 {...register("vehicleYear", { required: true })}
                                 id="vehicleYear"
                                 value={selectedYear}
+                                autocomplete={vehicleYearsArr}
                                 onChange={(e) => setSelectedYear(e.target.value)}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             >
@@ -116,8 +113,13 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <select
                                 {...register("vehicleMake", { required: true })}
                                 id="vehicleMake"
+                                value={selectedMake}
                                 autocomplete={vehicleMakeArr}
-                                onChange={(e) => onVehicleMakeSelect(e.target.value)}
+                                disabled={!selectedYear}
+                                onChange={(e) => {
+                                    setSelectedMake(e.target.value);
+                                    onVehicleMakeSelect(e.target.value);
+                                }}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Make:</option>
                                 {
@@ -132,7 +134,10 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <select
                                 {...register("vehicleModel", { required: true })}
                                 id="vehicleModel"
+                                value={selectedModel}
                                 autocomplete={vehicleModelArr}
+                                disabled={!selectedMake}
+                                onChange={(e) => setSelectedModel(e.target.value)}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Model:</option>
                                 {
@@ -147,7 +152,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <select
                                 {...register("vehicleOperable", { required: true })}
                                 id="vehicleOperable"
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
+                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value="yes">Yes</option>
                                 <option value="no">No</option>
                             </select>
@@ -156,18 +161,14 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 When would you like to ship?
                             </label>
-                            <select
-                                {...register("shippingDuration", { required: true })}
-                                id="shippingDuration"
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full">
-                                <option value="as soon as possible">As soon as possible</option>
-                                <option value="within a week">Within a week</option>
-                                <option value="within 2 weeks">Within 2 weeks</option>
-                                <option value="within 3 weeks">Within 3 weeks</option>
-                            </select>
+                            <input
+                                {...register("shippingDate", { required: true })}
+                                id="shippingDate"
+                                type="date"
+                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                            />
                         </div>
                     </div>
-
                 </div>
                 <div className="flex justify-center relative self-center space-x-5 w-full">
                     <button

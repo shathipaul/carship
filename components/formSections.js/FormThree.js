@@ -2,12 +2,15 @@ import { rambla } from "@/pages";
 import { useForm } from "react-hook-form";
 
 export default function FormThree({ onPrev, setFormData }) {
-    const { register, handleSubmit, reset, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
+    const { register, handleSubmit, reset, formState: { isDirty, isValid, errors } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
         reset()
         setFormData((prevData) => ({ ...prevData, ...data, confirm: true }))
     }
+
+    const phonePattern = /^(\()?\d{3}(\))?(-|\s)?\d{3}(-|\s)\d{4}$/;
+
     return (
         <>
             <form
@@ -38,21 +41,31 @@ export default function FormThree({ onPrev, setFormData }) {
                             <div className="grid grid-cols-2">
                                 <div className="relative">
                                     <input
-                                        {...register("firstName", { required: true })}
+                                        {...register("firstName", {
+                                            required: "Enter full first name."
+                                        })}
                                         id="firstName"
                                         type="text"
                                         className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded-l text-center lg:text-xl text-gray-900 w-full"
                                         placeholder="First Name"
                                     />
+                                    {errors.firstName && (
+                                        <p className="absolute border-bottom bg-pink-700 p-1 text-sm text-white w-full z-50">{errors.firstName.message}</p>
+                                    )}
                                 </div>
                                 <div className="relative">
                                     <input
-                                        {...register("lastName", { required: true })}
+                                        {...register("lastName", {
+                                            required: "Enter full last name."
+                                        })}
                                         id="lastName"
                                         type="text"
                                         className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded-l text-center lg:text-xl text-gray-900 w-full"
                                         placeholder="Last Name"
                                     />
+                                    {errors.lastName && (
+                                        <p className="absolute border-bottom bg-pink-700 p-1 text-sm text-white w-full z-50">{errors.lastName.message}</p>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -61,12 +74,17 @@ export default function FormThree({ onPrev, setFormData }) {
                                 What is your email address?
                             </label>
                             <input
-                                {...register("email", { required: true })}
+                                {...register("email", {
+                                    required: "Please enter a valid e-mail.",
+                                })}
                                 id="email"
                                 type="email"
                                 className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="Your Email"
                             />
+                            {errors.email && (
+                                <p className="absolute border-bottom bg-pink-700 p-1 text-sm text-white w-full z-50">{errors.email.message}</p>
+                            )}
                             <div className="mt-1 text-xs lg:text-sm text-gray-400">
                                 A copy of your quotes will be sent here.
                             </div>
@@ -76,18 +94,26 @@ export default function FormThree({ onPrev, setFormData }) {
                                 What is your phone number?
                             </label>
                             <input
-                                {...register("phone", { required: true })}
+                                {...register("phone", {
+                                    required: true,
+                                    pattern: {
+                                        value: phonePattern,
+                                        message: "Please enter a valid US phone number."
+                                    }
+                                })}
                                 id="phone"
                                 type="tel"
                                 className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="(000) 000-0000"
                             />
+                            {errors.phone && (
+                                <p className="absolute border-bottom bg-pink-700 p-1 text-sm text-white w-full z-50">{errors.phone.message}</p>
+                            )}
                             <div className="mt-1 text-xs lg:text-sm text-gray-400">
                                 To verify youre a real person and not a robot, we may send you a confirmation code.
                             </div>
                         </div>
                     </div>
-
                 </div>
                 <div className="flex justify-center relative self-center space-x-5 w-full">
                     <button
