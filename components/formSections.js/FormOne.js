@@ -60,18 +60,18 @@ export default function FormOne({ onNext, setFormData }, props) {
     //         setLocalText("")
     //         props.onChange({ target: { value: "" } })
 
-    //         const getCity = (formatted_address) => {
-    //             const addressSegments = formatted_address.split(",")
-    //             const stateSegment = addressSegments.map((v, index) => {
-    //                 return { value: v, index: index }
-    //             }).find(v => v.value.trim().startsWith(state))
+    // const getCity = (formatted_address) => {
+    //     const addressSegments = formatted_address.split(",")
+    //     const stateSegment = addressSegments.map((v, index) => {
+    //         return { value: v, index: index }
+    //     }).find(v => v.value.trim().startsWith(state))
 
-    //             if (stateSegment)
-    //                 return addressSegments[stateSegment.index - 1].trim()
-    //             else
-    //                 return false
+    //     if (stateSegment)
+    //         return addressSegments[stateSegment.index - 1].trim()
+    //     else
+    //         return false
 
-    //         }
+    // }
     //         console.log({ place });
     //         let postalCode = place.address_components.find(value => value.short_name.length == 5 && !isNaN(parseInt(value.short_name)))?.short_name
     //         const name = place.name
@@ -108,13 +108,15 @@ export default function FormOne({ onNext, setFormData }, props) {
 
 
 
-    useEffect(() => {
-        const script = document.createElement('script');
-        script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap`;
-        script.async = true;
-        script.onload = initialize;
-        document.body.appendChild(script);
-    }, []);
+    // useEffect(() => {
+    //     const script = document.createElement('script');
+    //     script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap`;
+    //     script.async = true;
+    //     script.onload = initialize;
+    //     document.body.appendChild(script);
+    // }, []);
+
+
 
     const initialize = () => {
         const input = document.getElementById('searchTextField');
@@ -126,6 +128,41 @@ export default function FormOne({ onNext, setFormData }, props) {
         autocomplete.addListener('place_changed', function () {
             const place = autocomplete.getPlace();
             // console.log(place)
+            let postalCode = place.address_components.find(value => value.short_name.length == 5 && !isNaN(parseInt(value.short_name)))?.short_name
+            const name = place.name
+
+            GetLatlong(place.formatted_address, async (lat, lng) => {
+                console.log("Coords: ", { lat, lng })
+                const result = await (await fetch(`https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo`)).json()
+                console.log("Reverse geocode result: ", result.results[0].formatted_address)
+
+                postalCode = result.results[0].formatted_address.split(" ").map(v => v.replaceAll(",", "")).find(value => value.length == 5 && !isNaN(parseInt(value)))
+                sendOutput()
+            })
+
+
+            const state = place.address_components.find(value => (value.short_name.length == 2) && (value.short_name.toUpperCase() == value.short_name))?.short_name
+
+
+            const sendOutput = () => {
+                if (!postalCode) { setError("Please type a valid ZIP code."); return props.onChange({ target: { value: "" } }) }
+                if (!name) { setError("Couldn't obtain place name."); return props.onChange({ target: { value: "" } }) }
+                if (!city) { setError("Couldn't obtain city name."); return props.onChange({ target: { value: "" } }) }
+                if (!state) { setError("Couldn't obtain state name."); return props.onChange({ target: { value: "" } }) }
+
+                console.log("postal: ", postalCode, "\n", "place: ", name, "\n", "city: ", city, "\n", "state: ", state)
+                const outputText = `${name} (${city} - ${state} - ${postalCode})`
+                setLocalText(outputText)
+                props.onChange({ target: { value: outputText } })
+            }
+            if (postalCode && city) return sendOutput()
+
+
+
+
+
+            console.log(name)
+            console.log(postalCode)
         });
     };
 
@@ -189,7 +226,7 @@ export default function FormOne({ onNext, setFormData }, props) {
                         </div>
                         <div className="relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
-                                WHERE ARE YOU SHIPPING TO?
+                                Where are you shipping to?
                             </label>
 
                             <input

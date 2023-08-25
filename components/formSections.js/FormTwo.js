@@ -5,65 +5,100 @@ import { useForm } from "react-hook-form";
 let vehicleYearsArr = [];
 
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
-    const [page, setPage] = useState(1);
     const [selectedYear, setSelectedYear] = useState(null);
     const [selectedMake, setSelectedMake] = useState(null);
     const [selectedModel, setSelectedModel] = useState(null);
     const [vehicleMakeArr, setVehicleMakeArr] = useState([]);
     const [vehicleModelArr, setVehicleModelArr] = useState([]);
+    const [makeId, setMakeId] = useState(null)
+    const [error, setError] = useState(null);
 
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
         onNext()
         setFormData((prevData) => ({ ...prevData, ...data }))
-    }
-
-    useEffect(() => {
-        async function getManufacturesData() {
-            if (page >= 3) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
-            const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmanufacturers?format=json&page=' + page);
-
-            if (response.ok) {
-                const data = await response.json();
-                console.log(data)
-
-                const companiesList = [...new Set(data.Results.map(a => a.Mfr_CommonName).filter(a => a != null))]
-
-                console.log({ companiesList })
-                setVehicleMakeArr([...new Set([...vehicleMakeArr, ...companiesList])])
-                setPage(page + 1)
-            } else {
-                const errorData = await response.json();
-                console.error('Error:', errorData);
-            }
-        }
-
-        getManufacturesData()
-    }, [page])
+    };
 
     useEffect(() => {
         for (var i = new Date().getUTCFullYear(); i >= 1980; i--) {
             vehicleYearsArr.push(i.toString())
         }
-    }, [])
+    }, []);
 
-    const onVehicleMakeSelect = async (make) => {
-        var arr = []
-        arr.loading = true
-        setVehicleModelArr(arr)
-        const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformakeyear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(selectedYear)}?format=json`);
+    useEffect(() => {
+        const fetchVehicleMakeData = async () => {
+            try {
+                const response = await fetch('/car_makes.json');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+                setVehicleMakeArr(data.data);
+            } catch (err) {
+                setError(err);
+            }
+        };
 
-        if (response.ok) {
-            const data = await response.json();
-            const modelsList = [...new Set(data.Results.map(a => a.Model_Name).filter(a => a != null))]
-            console.log("Models for " + make + ":", modelsList)
-            setVehicleModelArr(modelsList)
-        } else {
-            const errorData = await response.json();
-            console.error('Error:', errorData);
-        }
-    }
+        fetchVehicleMakeData();
+    }, []);
+
+    useEffect(() => {
+        const fetchVehicleModelData = async () => {
+            try {
+                const response = await fetch('/car_models.json');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+                setVehicleModelArr(data);
+            } catch (err) {
+                setError(err);
+            }
+        };
+
+        fetchVehicleModelData();
+    }, []);
+
+    // useEffect(() => {
+    //     async function getManufacturesData() {
+    //         if (page >= 3) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
+    //         const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmanufacturers?format=json&page=' + page);
+
+    //         if (response.ok) {
+    //             const data = await response.json();
+    //             console.log(data)
+
+    //             const companiesList = [...new Set(data.Results.map(a => a.Mfr_CommonName).filter(a => a != null))]
+
+    //             console.log({ companiesList })
+    //             setVehicleMakeArr([...new Set([...vehicleMakeArr, ...companiesList])])
+    //             setPage(page + 1)
+    //         } else {
+    //             const errorData = await response.json();
+    //             console.error('Error:', errorData);
+    //         }
+    //     }
+
+    //     getManufacturesData()
+    // }, [page])
+
+    // const onVehicleMakeSelect = async (make) => {
+    //     var arr = []
+    //     arr.loading = true
+    //     setVehicleModelArr(arr)
+    //     const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformakeyear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(selectedYear)}?format=json`);
+
+    //     if (response.ok) {
+    //         const data = await response.json();
+    //         const modelsList = [...new Set(data.Results.map(a => a.Model_Name).filter(a => a != null))]
+    //         console.log("Models for " + make + ":", modelsList)
+    //         setVehicleModelArr(modelsList)
+    //     } else {
+    //         const errorData = await response.json();
+    //         console.error('Error:', errorData);
+    //     }
+    // }
 
     return (
         <>
@@ -103,6 +138,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 <option value={null}>Select Year:</option>
                                 {
                                     vehicleYearsArr?.map((year, index) => (<option
+                                        // className="bg-gray-100"
                                         key={index}
                                         value={year}
                                     >{year}</option>))
@@ -118,15 +154,18 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 disabled={!selectedYear}
                                 onChange={(e) => {
                                     setSelectedMake(e.target.value);
-                                    onVehicleMakeSelect(e.target.value);
+                                    const selectedVehicle = vehicleMakeArr.find(vehicle => vehicle.name === e.target.value);
+                                    if (selectedVehicle) {
+                                        setMakeId(selectedVehicle.id);
+                                    }
                                 }}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Make:</option>
                                 {
                                     vehicleMakeArr?.map((vehicle, index) => <option
                                         key={index}
-                                        value={vehicle}
-                                    >{vehicle}</option>)
+                                        value={vehicle.name}
+                                    >{vehicle.name}</option>)
                                 }
                             </select>
                         </div>
@@ -140,9 +179,19 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 onChange={(e) => setSelectedModel(e.target.value)}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value={null}>Select Model:</option>
-                                {
-                                    vehicleModelArr?.map((model, index) => <option key={index} value={model}>{model}</option>)
-                                }
+                                {vehicleModelArr?.map((model, index) => {
+                                    if (model.make_id === makeId) {
+                                        return (
+                                            <option key={index} value={model.name}>
+                                                {model.name}
+                                            </option>
+                                        );
+                                    }
+                                    return null;
+                                })}
+                                {vehicleModelArr?.every(model => model.make_id !== makeId) && (
+                                    <option value="noModelToShow">No model to show</option>
+                                )}
                             </select>
                         </div>
                         <div className="mb-5 lg:mb-10 relative">
