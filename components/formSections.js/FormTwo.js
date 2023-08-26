@@ -129,7 +129,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             </label>
                             <select
                                 {...register("vehicleYear", { required: true })}
-                                // data-native-menu="false"
+                                data-native-menu="false"
                                 id="vehicleYear"
                                 value={selectedYear}
                                 autocomplete={vehicleYearsArr}
@@ -139,7 +139,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 <option value={null}>Select Year:</option>
                                 {
                                     vehicleYearsArr?.map((year, index) => (<option
-                                        className="bg-gray-100 py-1"
+                                        className=" bg-gradient-to-t from-slate-600"
                                         key={index}
                                         value={year}
                                     >{year}</option>))
@@ -149,6 +149,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         <div className="mb-2 lg:mb-4 relative">
                             <select
                                 {...register("vehicleMake", { required: true })}
+                                data-native-menu="false"
                                 id="vehicleMake"
                                 value={selectedMake}
                                 autocomplete={vehicleMakeArr}
@@ -173,6 +174,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         <div className="mb-5 lg:mb-10 relative">
                             <select
                                 {...register("vehicleModel", { required: true })}
+                                data-native-menu="false"
                                 id="vehicleModel"
                                 value={selectedModel}
                                 autocomplete={vehicleModelArr}
@@ -201,6 +203,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             </label>
                             <select
                                 {...register("vehicleOperable", { required: true })}
+                                data-native-menu="false"
                                 id="vehicleOperable"
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value="yes">Yes</option>
@@ -213,6 +216,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             </label>
                             <input
                                 {...register("shippingDate", { required: true })}
+                                data-native-menu="false"
                                 id="shippingDate"
                                 type="date"
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"

@@ -25,7 +25,7 @@ export default function Form() {
             .catch(err => console.log(err))
 
         console.log('submit the form')
-        console.log(formData)
+        console.log(formData.shippingFrom)
     }
 
     // console.log(formData)

@@ -19,7 +19,8 @@ export default function Footer() {
                     alt="cars"
                     width={382}
                     height={80}
-                    loading="lazy" />
+                    loading="eager"
+                    priority="true" />
             </div>
             <div className="bg-black flex flex-col py-4 space-y-3 text-gray-400 text-sm">
                 <div className="flex flex-wrap justify-center p-2 space-x-4 text-gray-300">
