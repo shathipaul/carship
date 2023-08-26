@@ -28,12 +28,6 @@ export default function Home() {
           content="Your page description goes here."
         />
 
-        {/* <script>
-          function initMap() { }
-        </script>
-
-
-        <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap" async></script> */}
         <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places" async></script>
       </Head>
       <main

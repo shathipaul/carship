@@ -129,6 +129,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             </label>
                             <select
                                 {...register("vehicleYear", { required: true })}
+                                // data-native-menu="false"
                                 id="vehicleYear"
                                 value={selectedYear}
                                 autocomplete={vehicleYearsArr}
@@ -138,7 +139,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 <option value={null}>Select Year:</option>
                                 {
                                     vehicleYearsArr?.map((year, index) => (<option
-                                        // className="bg-gray-100"
+                                        className="bg-gray-100 py-1"
                                         key={index}
                                         value={year}
                                     >{year}</option>))

@@ -66,6 +66,13 @@ body {
   animation-fill-mode: forwards;
 }
 
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+}
+
 /* .pac-container {
   display: none;
 } */
