@@ -1,7 +1,6 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import FormOne from "@/components/formSections.js/FormOne";
-import FormOne2 from "@/components/formSections.js/FormOne2";
 import FormThree from "@/components/formSections.js/FormThree";
 import FormTwo from "@/components/formSections.js/FormTwo";
 import { useState } from "react";
@@ -29,14 +28,14 @@ export default function Form() {
         console.log(formData.shippingFrom)
     }
 
-    console.log(formData)
+    // console.log(formData)
 
     return (
         <div div className="text-white">
             <Navbar />
             <section className="bg-gradient-to-b from-black p-2 pb-10 relative to-blue-900">
                 <div className="container mx-auto relative">
-                    {step === 1 && <FormOne2
+                    {step === 1 && <FormOne
                         formData={formData}
                         setFormData={setFormData}
                         onNext={nextStep} />}
