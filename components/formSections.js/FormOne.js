@@ -22,54 +22,54 @@ export default function FormOne({ onNext, setFormData }) {
         setFormData(data)
     }
 
-    useEffect(() => {
-        const script = document.createElement("script");
-        script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap';
-        script.async = true;
-        script.defer = true;
-        script.addEventListener("load", () => {
-            if (!window.google) {
-                console.warn("Places API failed to load.");
-                return;
-            }
+    // useEffect(() => {
+    //     const script = document.createElement("script");
+    //     script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap';
+    //     script.async = true;
+    //     script.defer = true;
+    //     script.addEventListener("load", () => {
+    //         if (!window.google) {
+    //             console.warn("Places API failed to load.");
+    //             return;
+    //         }
 
 
-            const initAutocomplete = (inputRef, setSelectedState) => {
-                const autocomplete = new window.google.maps.places.Autocomplete(
-                    inputRef.current,
-                    stateOptions
-                );
+    //         const initAutocomplete = (inputRef, setSelectedState) => {
+    //             const autocomplete = new window.google.maps.places.Autocomplete(
+    //                 inputRef.current,
+    //                 stateOptions
+    //             );
 
-                autocomplete.addListener("place_changed", () => {
-                    const place = autocomplete.getPlace();
-                    if (!place || !place.address_components) {
-                        setError("Invalid selection");
-                        return;
-                    }
+    //             autocomplete.addListener("place_changed", () => {
+    //                 const place = autocomplete.getPlace();
+    //                 if (!place || !place.address_components) {
+    //                     setError("Invalid selection");
+    //                     return;
+    //                 }
 
-                    const stateComponent = place.address_components.find((component) =>
-                        component.types.includes("administrative_area_level_1")
-                    );
+    //                 const stateComponent = place.address_components.find((component) =>
+    //                     component.types.includes("administrative_area_level_1")
+    //                 );
 
-                    const selectedState = stateComponent ? stateComponent.short_name : "";
-                    setSelectedState(selectedState);
-                });
-            };
+    //                 const selectedState = stateComponent ? stateComponent.short_name : "";
+    //                 setSelectedState(selectedState);
+    //             });
+    //         };
 
-            initAutocomplete(stateAutoCompleteRef1, setSelectedState1);
-            initAutocomplete(stateAutoCompleteRef2, setSelectedState2);
-        });
+    //         initAutocomplete(stateAutoCompleteRef1, setSelectedState1);
+    //         initAutocomplete(stateAutoCompleteRef2, setSelectedState2);
+    //     });
 
-        script.addEventListener("error", () => {
-            console.warn("Places API failed to load");
-        });
+    //     script.addEventListener("error", () => {
+    //         console.warn("Places API failed to load");
+    //     });
 
-        document.body.appendChild(script);
+    //     document.body.appendChild(script);
 
-        return () => {
-            document.body.removeChild(script);
-        };
-    }, []);
+    //     return () => {
+    //         document.body.removeChild(script);
+    //     };
+    // }, []);
 
     console.log()
     console.log(selectedState2)
@@ -111,7 +111,7 @@ export default function FormOne({ onNext, setFormData }) {
                                 size="50"
                                 // value={selectedState1}
                                 autoComplete="on"
-                                ref={stateAutoCompleteRef1}
+                                // ref={stateAutoCompleteRef1}
                                 className=" appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
                             />
@@ -128,7 +128,7 @@ export default function FormOne({ onNext, setFormData }) {
                                 size="50"
                                 // value={selectedState2}
                                 autoComplete="on"
-                                ref={stateAutoCompleteRef2}
+                                // ref={stateAutoCompleteRef2}
                                 className=" appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                 placeholder="enter city or zip"
                             />
