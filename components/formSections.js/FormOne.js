@@ -8,6 +8,8 @@ const libraries = ['places'];
 export default function FormOne({ onNext, setFormData }) {
     const [fromLocation, setFromLocation] = useState('');
     const [toLocation, setToLocation] = useState('');
+    const [fromZipcode, setFromZipCode] = useState('');
+    const [toZipcode, setToZipCode] = useState('')
 
 
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm();
@@ -18,28 +20,46 @@ export default function FormOne({ onNext, setFormData }) {
     }
 
     const handleFromPlaceChanged = (place) => {
-        console.log('From place:', place);
-        if (place && place.formatted_address) {
-            const formattedAddress = place.formatted_address;
-            setFromLocation(formattedAddress);
-            console.log('From:', formattedAddress);
+        if (place && place.address_components) {
+            const zipCodeComponent = place.address_components.find(
+                (component) => component.types.includes('postal_code')
+            );
+            if (zipCodeComponent) {
+                const zipCode = zipCodeComponent.long_name;
+                setFromLocation(zipCode);
+                setFromZipCode(zipCode);
+                console.log('From Zip Code:', zipCode);
+            } else {
+                console.error('No postal code found in place:', place);
+            }
         } else {
             console.error('Invalid place object:', place);
         }
     };
 
     const handleToPlaceChanged = (place) => {
-        console.log('To place:', place);
-        if (place && place.formatted_address) {
-            const formattedAddress = place.formatted_address;
-            setToLocation(formattedAddress);
-            console.log('To:', formattedAddress);
+        if (place && place.address_components) {
+            const zipCodeComponent = place.address_components.find(
+                (component) => component.types.includes('postal_code')
+            );
+            if (zipCodeComponent) {
+                const zipCode = zipCodeComponent.long_name;
+                setToLocation(zipCode);
+                setToZipCode(zipCode); // Set the zip code separately
+                console.log('To Zip Code:', zipCode);
+            } else {
+                console.error('No postal code found in place:', place);
+            }
         } else {
             console.error('Invalid place object:', place);
         }
     };
 
     console.log(fromLocation)
+    console.log(toLocation)
+    console.log(fromZipcode)
+    console.log(toZipcode)
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -85,7 +105,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     type="text"
                                     size="50"
                                     autoComplete="on"
-                                    // ref={stateAutoCompleteRef1}
+                                    // value={fromLocation}
                                     className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                     placeholder="enter city or zip"
                                 />
@@ -109,7 +129,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     type="text"
                                     size="50"
                                     autoComplete="on"
-                                    // ref={stateAutoCompleteRef2}
+                                    // value={toLocation}
                                     className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
                                     placeholder="enter city or zip"
                                 />
