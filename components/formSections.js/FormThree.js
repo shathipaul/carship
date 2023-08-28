@@ -9,7 +9,10 @@ export default function FormThree({ onPrev, setFormData }) {
         setFormData((prevData) => ({ ...prevData, ...data, confirm: true }))
     }
 
+    const namePattern = /^[A-Za-z]+$/;
+    const emailPattern = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
     const phonePattern = /^(\()?\d{3}(\))?(-|\s)?\d{3}(-|\s)\d{4}$/;
+
 
     return (
         <>
@@ -42,7 +45,11 @@ export default function FormThree({ onPrev, setFormData }) {
                                 <div className="relative">
                                     <input
                                         {...register("firstName", {
-                                            required: "Enter full first name."
+                                            required: true,
+                                            pattern: {
+                                                value: namePattern,
+                                                message: "Please enter a valid first name."
+                                            }
                                         })}
                                         id="firstName"
                                         type="text"
@@ -56,7 +63,11 @@ export default function FormThree({ onPrev, setFormData }) {
                                 <div className="relative">
                                     <input
                                         {...register("lastName", {
-                                            required: "Enter full last name."
+                                            required: true,
+                                            pattern: {
+                                                value: namePattern,
+                                                message: "Please enter a valid last name."
+                                            }
                                         })}
                                         id="lastName"
                                         type="text"
@@ -75,12 +86,16 @@ export default function FormThree({ onPrev, setFormData }) {
                             </label>
                             <input
                                 {...register("email", {
-                                    required: "Please enter a valid e-mail.",
+                                    required: true,
+                                    pattern: {
+                                        value: emailPattern,
+                                        message: "Please enter a valid email."
+                                    }
                                 })}
                                 id="email"
                                 type="email"
                                 className="appearance-none bg-gray-100 focus:bg-white block border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full"
-                                placeholder="Your Email"
+                                placeholder="Enter Your Email"
                             />
                             {errors.email && (
                                 <p className="absolute border-bottom bg-pink-700 p-1 text-sm text-white w-full z-50">{errors.email.message}</p>
@@ -98,7 +113,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                     required: true,
                                     pattern: {
                                         value: phonePattern,
-                                        message: "Please enter a valid US phone number."
+                                        message: "Please enter a valid phone number."
                                     }
                                 })}
                                 id="phone"

@@ -5,13 +5,13 @@ import { useForm } from "react-hook-form";
 let vehicleYearsArr = [];
 
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
-    const [selectedYear, setSelectedYear] = useState(null);
-    const [selectedMake, setSelectedMake] = useState(null);
-    const [selectedModel, setSelectedModel] = useState(null);
+    const [selectedYear, setSelectedYear] = useState('');
+    const [selectedMake, setSelectedMake] = useState('');
+    const [selectedModel, setSelectedModel] = useState('');
     const [vehicleMakeArr, setVehicleMakeArr] = useState([]);
     const [vehicleModelArr, setVehicleModelArr] = useState([]);
-    const [makeId, setMakeId] = useState(null)
-    const [error, setError] = useState(null);
+    const [makeId, setMakeId] = useState('')
+    const [error, setError] = useState('');
 
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
@@ -136,7 +136,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 onChange={(e) => setSelectedYear(e.target.value)}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             >
-                                <option value={null}>Select Year:</option>
+                                <option>Select Year:</option>
                                 {
                                     vehicleYearsArr?.map((year, index) => (<option
                                         className=" bg-gradient-to-t from-slate-600"
@@ -162,7 +162,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                     }
                                 }}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
-                                <option value={null}>Select Make:</option>
+                                <option>Select Make:</option>
                                 {
                                     vehicleMakeArr?.map((vehicle, index) => <option
                                         key={index}
@@ -181,7 +181,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 disabled={!selectedMake}
                                 onChange={(e) => setSelectedModel(e.target.value)}
                                 className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
-                                <option value={null}>Select Model:</option>
+                                <option>Select Model:</option>
                                 {vehicleModelArr?.map((model, index) => {
                                     if (model.make_id === makeId) {
                                         return (

@@ -19,46 +19,42 @@ export default function FormOne({ onNext, setFormData }) {
         setFormData(data)
     }
 
-    const handleFromPlaceChanged = (place) => {
-        if (place && place.address_components) {
-            const zipCodeComponent = place.address_components.find(
-                (component) => component.types.includes('postal_code')
-            );
-            if (zipCodeComponent) {
-                const zipCode = zipCodeComponent.long_name;
-                setFromLocation(zipCode);
-                setFromZipCode(zipCode);
-                console.log('From Zip Code:', zipCode);
-            } else {
-                console.error('No postal code found in place:', place);
-            }
-        } else {
-            console.error('Invalid place object:', place);
-        }
-    };
+    // const handleFromPlaceChanged = (place) => {
+    //     if (place && place.address_components) {
+    //         const zipCodeComponent = place.address_components.find(
+    //             (component) => component.types.includes('postal_code')
+    //         );
+    //         if (zipCodeComponent) {
+    //             const zipCode = zipCodeComponent.long_name;
+    //             setFromLocation(zipCode);
+    //             setFromZipCode(zipCode);
+    //             console.log('From Zip Code:', zipCode);
+    //         } else {
+    //             console.error('No postal code found in place:', place);
+    //         }
+    //     } else {
+    //         console.error('Invalid place object:', place);
+    //     }
+    // };
 
-    const handleToPlaceChanged = (place) => {
-        if (place && place.address_components) {
-            const zipCodeComponent = place.address_components.find(
-                (component) => component.types.includes('postal_code')
-            );
-            if (zipCodeComponent) {
-                const zipCode = zipCodeComponent.long_name;
-                setToLocation(zipCode);
-                setToZipCode(zipCode); // Set the zip code separately
-                console.log('To Zip Code:', zipCode);
-            } else {
-                console.error('No postal code found in place:', place);
-            }
-        } else {
-            console.error('Invalid place object:', place);
-        }
-    };
+    // const handleToPlaceChanged = (place) => {
+    //     if (place && place.address_components) {
+    //         const zipCodeComponent = place.address_components.find(
+    //             (component) => component.types.includes('postal_code')
+    //         );
+    //         if (zipCodeComponent) {
+    //             const zipCode = zipCodeComponent.long_name;
+    //             setToLocation(zipCode);
+    //             setToZipCode(zipCode); // Set the zip code separately
+    //             console.log('To Zip Code:', zipCode);
+    //         } else {
+    //             console.error('No postal code found in place:', place);
+    //         }
+    //     } else {
+    //         console.error('Invalid place object:', place);
+    //     }
+    // };
 
-    console.log(fromLocation)
-    console.log(toLocation)
-    console.log(fromZipcode)
-    console.log(toZipcode)
 
     return (
         <form
@@ -88,8 +84,8 @@ export default function FormOne({ onNext, setFormData }) {
                 <div className="grid grid-cols-1">
                     <LoadScript googleMapsApiKey="AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo" libraries={libraries}>
                         <Autocomplete
-                            onLoad={(autocomplete) => console.log('autocomplete from: ', autocomplete)}
-                            onPlaceChanged={handleFromPlaceChanged}
+                            // onLoad={(autocomplete) => console.log('autocomplete from: ', autocomplete)}
+                            // onPlaceChanged={handleFromPlaceChanged}
                             options={{
                                 types: ['(regions)'],
                                 componentRestrictions: { country: 'us' },
@@ -112,8 +108,8 @@ export default function FormOne({ onNext, setFormData }) {
                             </div>
                         </Autocomplete>
                         <Autocomplete
-                            onLoad={(autocomplete) => console.log('autocomplete to: ', autocomplete)}
-                            onPlaceChanged={handleToPlaceChanged}
+                            // onLoad={(autocomplete) => console.log('autocomplete to: ', autocomplete)}
+                            // onPlaceChanged={handleToPlaceChanged}
                             options={{
                                 types: ['(regions)'],
                                 componentRestrictions: { country: 'us' },
