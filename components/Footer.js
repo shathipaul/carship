@@ -54,7 +54,7 @@ export default function Footer() {
                         Privacy Policy
                     </a>
                     <a
-                        className="hover:text-blue-900"
+                        className="hover:text-blue-700"
                         href="">
                         Terms & Conditions
                     </a>

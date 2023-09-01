@@ -17,7 +17,7 @@ export default function Header() {
 
 
     return (
-        <header className="bg-gradient-to-b from-yellow-500 p-2 pb-16 pt-10 sm:pt-14 md:pt-16 lg:pt-24 relative to-yellow-200 via-yellow-300">
+        <header className="bg-gradient-to-b from-yellow-500 p-2 pb-16 pt-10 sm:pt-14 md:pt-16 lg:pt-24 relative to-white via-yellow-200">
             <div className="container mx-auto relative">
                 <div className="content-center flex flex-col mt-14 space-y-14 text-center">
                     <div className="self-center">
