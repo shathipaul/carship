@@ -61,18 +61,35 @@ body {
   }
 }
 
+.bg-nav {
+  background-color: #EAB409;
+}
+
 .animate-bounce-btn {
   animation: bounce 2s 3;
   animation-fill-mode: forwards;
 }
 
-select {
+.dropdown-menu {
+  position: relative;
+}
+
+.dropdown-menu.open select {
+  display: block;
+}
+
+.dropdown-menu select {
+  display: none;
+}
+
+/* select {
   -webkit-appearance: none;
   appearance: none;
   -moz-appearance: none;
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
-}
+} */
+
 
 /* .pac-container {
   display: none;

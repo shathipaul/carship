@@ -33,7 +33,7 @@ export default function Form() {
     return (
         <div div className="text-white">
             <Navbar />
-            <section className="bg-gradient-to-b from-black p-2 pb-10 relative to-blue-900">
+            <section className="bg-gradient-to-b from-yellow-500 p-2 pb-10 relative to-yellow-200">
                 <div className="container mx-auto relative">
                     {step === 1 && <FormOne
                         formData={formData}

@@ -1,10 +1,11 @@
 import { rambla } from "@/pages";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 let vehicleYearsArr = [];
 
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
+    const [menuDropDownOpen, setMenuDropDownOpen] = useState(false);
     const [selectedYear, setSelectedYear] = useState('');
     const [selectedMake, setSelectedMake] = useState('');
     const [selectedModel, setSelectedModel] = useState('');
@@ -60,6 +61,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         fetchVehicleModelData();
     }, []);
 
+
     // useEffect(() => {
     //     async function getManufacturesData() {
     //         if (page >= 3) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
@@ -100,6 +102,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     //     }
     // }
 
+
     return (
         <>
             <form
@@ -107,16 +110,16 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                 className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                        <span className="bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
+                        <span className="bg-clip-text bg-gradient-to-r from-blue-900 text-transparent to-blue-400">
                             {formData.shippingFrom} to {formData.shippingTo}
                         </span>
                     </h4>
                 </div>
                 <div className="self-center">
-                    <div className="text-lg lg:text-xl text-white">
+                    <div className="text-lg lg:text-xl text-blue-900 font-semibold">
                         We have matches for your route!
                         <br />
-                        <span className="text-bold text-gray-200 text-sm lg:text-base uppercase">
+                        <span className="text-bold text-blue-900 font-semibold text-sm lg:text-base uppercase">
                             Step 2 of 3 - Vehicle
                         </span>
                     </div>
@@ -134,7 +137,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 value={selectedYear}
                                 autocomplete={vehicleYearsArr}
                                 onChange={(e) => setSelectedYear(e.target.value)}
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className=" block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             >
                                 <option>Select Year:</option>
                                 {
@@ -161,7 +164,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                         setMakeId(selectedVehicle.id);
                                     }
                                 }}
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option>Select Make:</option>
                                 {
                                     vehicleMakeArr?.map((vehicle, index) => <option
@@ -171,6 +174,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 }
                             </select>
                         </div>
+
                         <div className="mb-5 lg:mb-10 relative">
                             <select
                                 {...register("vehicleModel", { required: true })}
@@ -180,7 +184,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 autocomplete={vehicleModelArr}
                                 disabled={!selectedMake}
                                 onChange={(e) => setSelectedModel(e.target.value)}
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option>Select Model:</option>
                                 {vehicleModelArr?.map((model, index) => {
                                     if (model.make_id === makeId) {
@@ -205,7 +209,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 {...register("vehicleOperable", { required: true })}
                                 data-native-menu="false"
                                 id="vehicleOperable"
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value="yes">Yes</option>
                                 <option value="no">No</option>
                             </select>
@@ -219,7 +223,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 data-native-menu="false"
                                 id="shippingDate"
                                 type="date"
-                                className="block bg-gray-100 focus:bg-white border border-gray-500 focus:border-pink-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-pink-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             />
                         </div>
                     </div>
@@ -233,7 +237,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                     <button
                         type="submit"
                         disabled={!isDirty || !isValid}
-                        className="bg-gradient-to-r font-custom from-green-400 hover:from-pink-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-600 hover:to-pink-700 w-36 lg:w-44">
+                        className="bg-gradient-to-r font-custom from-blue-900 hover:from-blue-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-500 hover:to-blue-400 w-36 lg:w-44">
                         Continue »
                     </button>
                 </div>

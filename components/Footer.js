@@ -1,5 +1,6 @@
 import Image from "next/image";
-import img from "../public/assets/car-image/Car Shipping Carrier.png"
+import img from "../public/assets/car-image/Car Shipping Carrier.png";
+import giphy from "../public/assets/video/Truck v7 no BG.gif"
 
 export default function Footer() {
     const footerData = [
@@ -12,21 +13,26 @@ export default function Footer() {
     ]
     return (
         <footer className="bg-blue-900 relative">
-            <div className="pt-10">
-                <Image
+            <div className="pt-10 w-full">
+                {/* <Image
                     className="mx-auto"
                     src={img}
                     alt="cars"
-                    width={382}
-                    height={80}
                     loading="eager"
-                    priority="true" />
+                    priority="true" /> */}
+
+                <Image
+                    src={giphy}
+                    width={400}
+                    height={80}
+                    className="mx-auto"
+                    alt="" />
             </div>
             <div className="bg-black flex flex-col py-4 space-y-3 text-gray-400 text-sm">
                 <div className="flex flex-wrap justify-center p-2 space-x-4 text-gray-300">
                     {
                         footerData.map(data =>
-                            <a key={data.id} className="hover:text-pink-600"
+                            <a key={data.id} className="hover:text-blue-600"
                                 href="">
                                 {data.text}
                             </a>
@@ -43,12 +49,12 @@ export default function Footer() {
                 </div>
                 <div className="flex flex-row font-bold justify-center space-x-4 text-gray-300">
                     <a
-                        className="hover:text-pink-600"
+                        className="hover:text-blue-900"
                         href="">
                         Privacy Policy
                     </a>
                     <a
-                        className="hover:text-pink-600"
+                        className="hover:text-blue-900"
                         href="">
                         Terms & Conditions
                     </a>
