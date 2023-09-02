@@ -102,6 +102,22 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     //     }
     // }
 
+    const [isOpen, setIsOpen] = useState(false);
+    const [selectedOption, setSelectedOption] = useState("Select make");
+    const options = ["Option 1", "Option 2", "Option 3", "Option 4"];
+
+    const handleOptionClick = (option) => {
+        setSelectedOption(option);
+        setIsOpen(false);
+    };
+
+    const handleMouseEnter = () => {
+        setIsOpen(true);
+    };
+
+    const handleMouseLeave = () => {
+        setIsOpen(false);
+    };
 
     return (
         <>
@@ -137,20 +153,46 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 value={selectedYear}
                                 autocomplete={vehicleYearsArr}
                                 onChange={(e) => setSelectedYear(e.target.value)}
-                                className=" block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className=" block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             >
                                 <option>Select Year:</option>
                                 {
                                     vehicleYearsArr?.map((year, index) => (<option
-                                        className=" bg-gradient-to-t from-slate-600"
                                         key={index}
                                         value={year}
                                     >{year}</option>))
                                 }
                             </select>
                         </div>
+
+
                         <div className="mb-2 lg:mb-4 relative">
-                            <select
+                            <div
+                                className={`block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${!selectedYear ? "disabled opacity-50" : ""
+                                    }`}
+                                onMouseEnter={handleMouseEnter}
+                                onMouseLeave={handleMouseLeave}
+                                style={{ pointerEvents: !selectedYear ? "none" : "auto" }}>
+                                <div
+                                    className={`${!selectedYear ? "disabled" : ""}`}
+                                    onClick={() => setIsOpen(!isOpen)}
+                                >
+                                    {selectedOption}
+                                </div>
+                                {isOpen && (
+                                    <ul className="options">
+                                        {vehicleMakeArr.map((vehicle, index) => (
+                                            <li
+                                                key={index}
+                                                onClick={() => handleOptionClick(vehicle.name)}
+                                            >
+                                                {vehicle.name}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                            {/* <select
                                 {...register("vehicleMake", { required: true })}
                                 data-native-menu="false"
                                 id="vehicleMake"
@@ -164,7 +206,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                         setMakeId(selectedVehicle.id);
                                     }
                                 }}
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option>Select Make:</option>
                                 {
                                     vehicleMakeArr?.map((vehicle, index) => <option
@@ -172,10 +214,12 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                         value={vehicle.name}
                                     >{vehicle.name}</option>)
                                 }
-                            </select>
+                            </select> */}
                         </div>
 
                         <div className="mb-5 lg:mb-10 relative">
+
+
                             <select
                                 {...register("vehicleModel", { required: true })}
                                 data-native-menu="false"
@@ -184,7 +228,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 autocomplete={vehicleModelArr}
                                 disabled={!selectedMake}
                                 onChange={(e) => setSelectedModel(e.target.value)}
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option>Select Model:</option>
                                 {vehicleModelArr?.map((model, index) => {
                                     if (model.make_id === makeId) {
@@ -209,7 +253,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 {...register("vehicleOperable", { required: true })}
                                 data-native-menu="false"
                                 id="vehicleOperable"
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
                                 <option value="yes">Yes</option>
                                 <option value="no">No</option>
                             </select>
@@ -223,7 +267,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 data-native-menu="false"
                                 id="shippingDate"
                                 type="date"
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 focus:ring-2 focus:ring-blue-700 rounded text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             />
                         </div>
                     </div>

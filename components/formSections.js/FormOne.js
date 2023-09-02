@@ -162,8 +162,8 @@ export default function FormOne({ onNext, setFormData }) {
                                     size="50"
                                     autoComplete="on"
                                     // value={fromLocation}
-                                    className="appearance-none bg-gray-100 focus:bg-white block focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-blue-900 rounded text-center lg:text-xl text-gray-900 w-full border-0"
-                                    placeholder="enter city or zip"
+                                    className="appearance-none bg-gray-100 focus:bg-white block focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3  focus:ring-2 focus:ring-blue-900 text-center lg:text-xl text-gray-900 w-full border-0"
+                                    placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
                                 />
@@ -188,8 +188,8 @@ export default function FormOne({ onNext, setFormData }) {
                                     size="50"
                                     autoComplete="on"
                                     // value={toLocation}
-                                    className="appearance-none bg-gray-100 focus:bg-white block focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-2 lg:py-3 focus:ring-2 focus:ring-blue-900 rounded text-center lg:text-xl text-gray-900 w-full border-0"
-                                    placeholder="enter city or zip"
+                                    className="appearance-none bg-gray-100 focus:bg-white block focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-900 text-center lg:text-xl text-gray-900 w-full border-0"
+                                    placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
                                 />

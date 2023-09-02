@@ -8,7 +8,7 @@ export default function Navbar() {
         <nav className="bg-nav bg-opacity-90 px-2 py-3 sticky top-0 z-50">
             <div className="container grid grid-cols-3 mx-auto">
                 <div className={`${rambla.className} italic text-5xl letter-spacing font-custom`}>
-                    carship
+                    <Link href={"/"}>carship</Link>
                 </div>
                 <div className="col-span-2 content-center flex items-center justify-end space-x-2">
                     <Link href={"#video"}>

@@ -19,6 +19,7 @@ export const rambla = Rambla({
 })
 
 export default function Home() {
+
   return (
     <>
       <Head>
@@ -31,7 +32,7 @@ export default function Home() {
         {/* <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo&libraries=places&callback=initMap" async></script> */}
       </Head>
       <main
-        className={`bg-black font-sans text-white `}
+        className={` font-sans text-white `}
       >
         <Navbar />
         <Header />

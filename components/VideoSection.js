@@ -1,6 +1,6 @@
 export default function VideoSection() {
     return (
-        <section id="video" className="bg-black my-10 relative scroll-margin-video">
+        <section id="video" className="bg-white my-10 relative scroll-margin-video">
             <div className="container mx-auto px-4 relative">
                 <div className="relative video-padding">
                     dddd
