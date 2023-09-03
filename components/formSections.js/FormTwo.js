@@ -5,14 +5,19 @@ import { useForm } from "react-hook-form";
 let vehicleYearsArr = [];
 
 export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
-    const [menuDropDownOpen, setMenuDropDownOpen] = useState(false);
-    const [selectedYear, setSelectedYear] = useState('');
-    const [selectedMake, setSelectedMake] = useState('');
-    const [selectedModel, setSelectedModel] = useState('');
+    const [selectedYear, setSelectedYear] = useState("Select Year");
+    const [selectedMake, setSelectedMake] = useState("Select Make");
+    const [selectedModel, setSelectedModel] = useState("Select Model");
+    const [selectedOperable, setSelectedOperable] = useState("Yes")
     const [vehicleMakeArr, setVehicleMakeArr] = useState([]);
     const [vehicleModelArr, setVehicleModelArr] = useState([]);
-    const [makeId, setMakeId] = useState('')
+    const [isYearOpen, setIsYearOpen] = useState(false);
+    const [isMakeOpen, setIsMakeOpen] = useState(false);
+    const [isModelOpen, setIsModelOpen] = useState(false);
+    const [isOperable, setIsOperable] = useState(false);
+    const [makeId, setMakeId] = useState('');
     const [error, setError] = useState('');
+    const options = ['Yes', 'No'];
 
     const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
@@ -61,6 +66,30 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         fetchVehicleModelData();
     }, []);
 
+    const handleMakeClick = (option) => {
+        setIsMakeOpen(false);
+        setSelectedMake(option);
+        const selectedVehicle = vehicleMakeArr.find(vehicle => vehicle.name === option);
+        if (selectedVehicle) {
+            setMakeId(selectedVehicle.id);
+        }
+    };
+
+    const handleYearClick = (option) => {
+        setSelectedYear(option);
+        setIsYearOpen(false);
+    }
+
+    const handleModelClick = (option) => {
+        setSelectedModel(option);
+        setIsModelOpen(false);
+    }
+
+    const handleOperable = (option) => {
+        setSelectedOperable(option)
+        setIsOperable(false)
+    }
+
 
     // useEffect(() => {
     //     async function getManufacturesData() {
@@ -102,22 +131,8 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     //     }
     // }
 
-    const [isOpen, setIsOpen] = useState(false);
-    const [selectedOption, setSelectedOption] = useState("Select make");
-    const options = ["Option 1", "Option 2", "Option 3", "Option 4"];
 
-    const handleOptionClick = (option) => {
-        setSelectedOption(option);
-        setIsOpen(false);
-    };
 
-    const handleMouseEnter = () => {
-        setIsOpen(true);
-    };
-
-    const handleMouseLeave = () => {
-        setIsOpen(false);
-    };
 
     return (
         <>
@@ -146,45 +161,54 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 What Type of Vehicle?
                             </label>
-                            <select
-                                {...register("vehicleYear", { required: true })}
-                                data-native-menu="false"
-                                id="vehicleYear"
-                                value={selectedYear}
-                                autocomplete={vehicleYearsArr}
-                                onChange={(e) => setSelectedYear(e.target.value)}
+                            <div
+                                onMouseEnter={() => setIsYearOpen(true)}
+                                onMouseLeave={() => setIsYearOpen(false)}
                                 className=" block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             >
-                                <option>Select Year:</option>
-                                {
-                                    vehicleYearsArr?.map((year, index) => (<option
-                                        key={index}
-                                        value={year}
-                                    >{year}</option>))
-                                }
-                            </select>
+                                <div
+                                    onClick={() => setIsYearOpen(!isYearOpen)}>
+                                    {selectedYear}
+                                </div>
+                                {isYearOpen && (
+                                    <ul>
+                                        {vehicleYearsArr.map((year, index) => (
+                                            <li
+                                                key={index}
+                                                onClick={() => handleYearClick(year)}
+                                            >
+                                                {year}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                            <input
+                                {...register("vehicleYear", { required: true })}
+                                value={selectedYear}
+                                className="hidden"
+                            />
                         </div>
-
-
                         <div className="mb-2 lg:mb-4 relative">
                             <div
-                                className={`block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${!selectedYear ? "disabled opacity-50" : ""
+
+                                className={`block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedYear === "Select Year" ? "disabled opacity-50" : ""
                                     }`}
-                                onMouseEnter={handleMouseEnter}
-                                onMouseLeave={handleMouseLeave}
-                                style={{ pointerEvents: !selectedYear ? "none" : "auto" }}>
+                                onMouseEnter={() => setIsMakeOpen(true)}
+                                onMouseLeave={() => setIsMakeOpen(false)}
+                            >
                                 <div
                                     className={`${!selectedYear ? "disabled" : ""}`}
-                                    onClick={() => setIsOpen(!isOpen)}
+                                    onClick={() => setIsMakeOpen(!isMakeOpen)}
                                 >
-                                    {selectedOption}
+                                    {selectedMake}
                                 </div>
-                                {isOpen && (
+                                {isMakeOpen && (
                                     <ul className="options">
                                         {vehicleMakeArr.map((vehicle, index) => (
                                             <li
                                                 key={index}
-                                                onClick={() => handleOptionClick(vehicle.name)}
+                                                onClick={() => handleMakeClick(vehicle.name)}
                                             >
                                                 {vehicle.name}
                                             </li>
@@ -192,71 +216,87 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                     </ul>
                                 )}
                             </div>
-                            {/* <select
+                            <input
                                 {...register("vehicleMake", { required: true })}
-                                data-native-menu="false"
-                                id="vehicleMake"
                                 value={selectedMake}
-                                autocomplete={vehicleMakeArr}
-                                disabled={!selectedYear}
-                                onChange={(e) => {
-                                    setSelectedMake(e.target.value);
-                                    const selectedVehicle = vehicleMakeArr.find(vehicle => vehicle.name === e.target.value);
-                                    if (selectedVehicle) {
-                                        setMakeId(selectedVehicle.id);
-                                    }
-                                }}
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
-                                <option>Select Make:</option>
-                                {
-                                    vehicleMakeArr?.map((vehicle, index) => <option
-                                        key={index}
-                                        value={vehicle.name}
-                                    >{vehicle.name}</option>)
-                                }
-                            </select> */}
+                                className="hidden"
+                            />
                         </div>
 
                         <div className="mb-5 lg:mb-10 relative">
+                            <div
 
+                                onMouseEnter={() => setIsModelOpen(true)}
+                                onMouseLeave={() => setIsModelOpen(false)}
+                                className={`block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
+                                    }`}>
 
-                            <select
-                                {...register("vehicleModel", { required: true })}
-                                data-native-menu="false"
-                                id="vehicleModel"
-                                value={selectedModel}
-                                autocomplete={vehicleModelArr}
-                                disabled={!selectedMake}
-                                onChange={(e) => setSelectedModel(e.target.value)}
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
-                                <option>Select Model:</option>
-                                {vehicleModelArr?.map((model, index) => {
-                                    if (model.make_id === makeId) {
-                                        return (
-                                            <option key={index} value={model.name}>
-                                                {model.name}
-                                            </option>
-                                        );
-                                    }
-                                    return null;
-                                })}
-                                {vehicleModelArr?.every(model => model.make_id !== makeId) && (
-                                    <option value="noModelToShow">No model to show</option>
+                                <div
+                                    className={`${!selectedMake ? "disabled" : ""}`}
+                                    onClick={() => setIsModelOpen(!isModelOpen)}
+                                >
+                                    {selectedModel}
+                                </div>
+                                {isModelOpen && (
+                                    <ul>
+                                        {vehicleModelArr?.map((model, index) => {
+                                            if (model.make_id === makeId) {
+                                                return (
+                                                    <li key={index}
+                                                        onClick={() => handleModelClick(model.name)}>
+                                                        {model.name}
+                                                    </li>
+                                                );
+                                            }
+                                            return null;
+                                        })}
+                                        {vehicleModelArr?.every(model => model.make_id !== makeId) && (
+                                            <li value="noModelToShow">No model to show</li>
+                                        )}
+                                    </ul>
                                 )}
-                            </select>
+                            </div>
+                            <input
+                                {...register("vehicleModel", { required: true })}
+                                value={selectedModel}
+                                className="hidden"
+                            />
                         </div>
                         <div className="mb-5 lg:mb-10 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 Is the vehicle operable?
                             </label>
-                            <select
-                                {...register("vehicleOperable", { required: true })}
-                                data-native-menu="false"
-                                id="vehicleOperable"
+                            <div
+                                onMouseEnter={() => setIsOperable(true)}
+                                onMouseLeave={() => setIsOperable(false)}
                                 className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
-                                <option value="yes">Yes</option>
-                                <option value="no">No</option>
-                            </select>
+
+                                <div
+                                    onClick={() => setIsOperable(!isOperable)}>
+                                    {selectedOperable}
+                                </div>
+                                {isOperable && (
+                                    <ul>
+                                        <li
+                                            onClick={() => handleOperable('No')}>
+                                            No
+                                        </li>
+                                        {/* {options.map((option, index) => (
+                                            <li
+                                                key={index}
+                                                onClick={() => handleOperable(option)}
+                                            >
+                                                {option}
+                                            </li>
+                                        ))} */}
+                                    </ul>
+                                )}
+                            </div>
+                            <input
+                                {...register("vehicleOperable", { required: true })}
+                                value={selectedOperable}
+                                className="hidden"
+                            />
                         </div>
                         <div className="relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
