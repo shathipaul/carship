@@ -8,7 +8,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const [selectedYear, setSelectedYear] = useState("Select Year");
     const [selectedMake, setSelectedMake] = useState("Select Make");
     const [selectedModel, setSelectedModel] = useState("Select Model");
-    const [selectedOperable, setSelectedOperable] = useState("Yes")
+    const [selectedOperable, setSelectedOperable] = useState("Is Operable?")
     const [vehicleMakeArr, setVehicleMakeArr] = useState([]);
     const [vehicleModelArr, setVehicleModelArr] = useState([]);
     const [isYearOpen, setIsYearOpen] = useState(false);
@@ -19,7 +19,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const [error, setError] = useState('');
     const options = ['Yes', 'No'];
 
-    const { register, handleSubmit, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
+    const { register, handleSubmit, setValue, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
         onNext()
@@ -66,29 +66,44 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         fetchVehicleModelData();
     }, []);
 
-    const handleMakeClick = (option) => {
+    const handleYearClick = (year) => {
+        setSelectedYear(year);
+        setIsYearOpen(false);
+        setValue('vehicleYear', year);
+        setIsMakeOpen(true);
+    };
+
+    const handleMakeClick = (make) => {
+        setSelectedMake(make);
         setIsMakeOpen(false);
-        setSelectedMake(option);
-        const selectedVehicle = vehicleMakeArr.find(vehicle => vehicle.name === option);
+        const selectedVehicle = vehicleMakeArr.find(vehicle => vehicle.name === make);
         if (selectedVehicle) {
             setMakeId(selectedVehicle.id);
         }
+        setValue('vehicleMake', make);
+        setIsModelOpen(true);
     };
 
-    const handleYearClick = (option) => {
-        setSelectedYear(option);
-        setIsYearOpen(false);
-    }
-
-    const handleModelClick = (option) => {
-        setSelectedModel(option);
+    const handleModelClick = (model) => {
+        setSelectedModel(model);
         setIsModelOpen(false);
+        setValue('vehicleModel', model);
+        setIsOperable(true);
     }
 
     const handleOperable = (option) => {
-        setSelectedOperable(option)
-        setIsOperable(false)
+        setSelectedOperable(option);
+        setIsOperable(false);
     }
+
+    useEffect(() => {
+        if (selectedOperable === 'Yes' || 'No') {
+            const calendarInput = document.getElementById('shippingDate');
+            if (calendarInput) {
+                calendarInput.focus();
+            }
+        }
+    }, [selectedOperable]);
 
 
     // useEffect(() => {
@@ -164,14 +179,14 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <div
                                 onMouseEnter={() => setIsYearOpen(true)}
                                 onMouseLeave={() => setIsYearOpen(false)}
-                                className=" block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className=" block font-semibold bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             >
                                 <div
                                     onClick={() => setIsYearOpen(!isYearOpen)}>
                                     {selectedYear}
                                 </div>
                                 {isYearOpen && (
-                                    <ul>
+                                    <ul className="options">
                                         {vehicleYearsArr.map((year, index) => (
                                             <li
                                                 key={index}
@@ -192,10 +207,10 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         <div className="mb-2 lg:mb-4 relative">
                             <div
 
-                                className={`block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedYear === "Select Year" ? "disabled opacity-50" : ""
+                                className={`block font-semibold bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedYear === "Select Year" ? "disabled opacity-50" : ""
                                     }`}
-                                onMouseEnter={() => setIsMakeOpen(true)}
-                                onMouseLeave={() => setIsMakeOpen(false)}
+                            // onMouseEnter={() => setIsMakeOpen(true)}
+                            // onMouseLeave={() => setIsMakeOpen(false)}
                             >
                                 <div
                                     className={`${!selectedYear ? "disabled" : ""}`}
@@ -203,7 +218,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 >
                                     {selectedMake}
                                 </div>
-                                {isMakeOpen && (
+                                {isMakeOpen && selectedYear !== "Select Year" && (
                                     <ul className="options">
                                         {vehicleMakeArr.map((vehicle, index) => (
                                             <li
@@ -226,9 +241,9 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         <div className="mb-5 lg:mb-10 relative">
                             <div
 
-                                onMouseEnter={() => setIsModelOpen(true)}
-                                onMouseLeave={() => setIsModelOpen(false)}
-                                className={`block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
+                                // onMouseEnter={() => setIsModelOpen(true)}
+                                // onMouseLeave={() => setIsModelOpen(false)}
+                                className={`block font-semibold bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
                                     }`}>
 
                                 <div
@@ -237,8 +252,8 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 >
                                     {selectedModel}
                                 </div>
-                                {isModelOpen && (
-                                    <ul>
+                                {isModelOpen && selectedMake !== "Select Make" && (
+                                    <ul className="options">
                                         {vehicleModelArr?.map((model, index) => {
                                             if (model.make_id === makeId) {
                                                 return (
@@ -267,28 +282,18 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 Is the vehicle operable?
                             </label>
                             <div
-                                onMouseEnter={() => setIsOperable(true)}
-                                onMouseLeave={() => setIsOperable(false)}
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                // onMouseEnter={() => setIsOperable(true)}
+                                // onMouseLeave={() => setIsOperable(false)}
+                                className="block font-semibold bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
 
                                 <div
                                     onClick={() => setIsOperable(!isOperable)}>
                                     {selectedOperable}
                                 </div>
-                                {isOperable && (
+                                {isOperable && selectedModel !== "Select Model" && (
                                     <ul>
-                                        <li
-                                            onClick={() => handleOperable('No')}>
-                                            No
-                                        </li>
-                                        {/* {options.map((option, index) => (
-                                            <li
-                                                key={index}
-                                                onClick={() => handleOperable(option)}
-                                            >
-                                                {option}
-                                            </li>
-                                        ))} */}
+                                        <li onClick={() => handleOperable('No')}>No</li>
+                                        <li onClick={() => handleOperable('Yes')}>Yes</li>
                                     </ul>
                                 )}
                             </div>
@@ -304,10 +309,9 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             </label>
                             <input
                                 {...register("shippingDate", { required: true })}
-                                data-native-menu="false"
                                 id="shippingDate"
                                 type="date"
-                                className="block bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className="block font-semibold bg-gray-100 focus:bg-white border-0 focus:border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 focus:ring-2 focus:ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
                             />
                         </div>
                     </div>

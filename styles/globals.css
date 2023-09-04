@@ -45,6 +45,11 @@ body {
   font-weight: 600;
 }
 
+.options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
 @keyframes bounce {
 
   0%,
