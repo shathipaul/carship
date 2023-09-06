@@ -46,8 +46,12 @@ body {
 }
 
 .options {
-  max-height: 200px;
+  max-height: 160px;
   overflow-y: auto;
+}
+
+.pac-container:after {
+  content: none !important;
 }
 
 @keyframes bounce {

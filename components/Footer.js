@@ -12,7 +12,7 @@ export default function Footer() {
         { id: 6, text: 'Join Our Network', link: '' },
     ]
     return (
-        <footer className="bg-blue-900 relative">
+        <footer className="bg-white relative">
             <div className="pt-10 w-full">
                 {/* <Image
                     className="mx-auto"
@@ -23,7 +23,7 @@ export default function Footer() {
 
                 <Image
                     src={giphy}
-                    width={400}
+                    width={800}
                     height={80}
                     className="mx-auto"
                     alt="" />
