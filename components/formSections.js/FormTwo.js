@@ -188,7 +188,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <div
                                 onMouseEnter={() => setIsYearOpen(true)}
                                 onMouseLeave={() => setIsYearOpen(false)}
-                                className=" block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50"
+                                className=" block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full disabled:opacity-50"
                             >
                                 <div
                                     onClick={() => setIsYearOpen(!isYearOpen)}>
@@ -216,7 +216,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         <div className="mb-2 lg:mb-4 relative">
                             <div
 
-                                className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedYear === "Select Year" ? "disabled opacity-50" : ""
+                                className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ${selectedYear === "Select Year" ? "disabled opacity-50" : ""
                                     }`}
                             // onMouseEnter={() => setIsMakeOpen(true)}
                             // onMouseLeave={() => setIsMakeOpen(false)}
@@ -252,7 +252,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
 
                                 // onMouseEnter={() => setIsModelOpen(true)}
                                 // onMouseLeave={() => setIsModelOpen(false)}
-                                className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
+                                className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
                                     }`}>
 
                                 <div
@@ -293,7 +293,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <div
                                 // onMouseEnter={() => setIsOperable(true)}
                                 // onMouseLeave={() => setIsOperable(false)}
-                                className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full disabled:opacity-50">
 
                                 <div
                                     onClick={() => setIsOperable(!isOperable)}>
@@ -312,7 +312,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 className="hidden"
                             />
                         </div>
-                        {/* <div className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                        {/* <div className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full disabled:opacity-50">
                             <div
                                 className={`${!calendarDate ? "disabled" : ""}`}
                                 onClick={() => setIsCalendarOpen(!isCalendarOpen)}

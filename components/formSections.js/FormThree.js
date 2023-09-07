@@ -53,7 +53,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                         })}
                                         id="firstName"
                                         type="text"
-                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full mr-2"
+                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full mr-2"
                                         placeholder="First Name"
                                     />
                                     {errors.firstName && (
@@ -71,7 +71,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                         })}
                                         id="lastName"
                                         type="text"
-                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full ml-2"
+                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ml-2"
                                         placeholder="Last Name"
                                     />
                                     {errors.lastName && (
@@ -94,7 +94,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                 })}
                                 id="email"
                                 type="email"
-                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full"
+                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
                                 placeholder="Enter Your Email"
                             />
                             {errors.email && (
@@ -118,7 +118,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                 })}
                                 id="phone"
                                 type="number"
-                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full"
+                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
                                 placeholder="(000) 000-0000"
                             />
                             {errors.phone && (
