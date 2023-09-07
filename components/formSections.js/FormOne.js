@@ -162,7 +162,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     size="50"
                                     autoComplete="on"
                                     // value={fromLocation}
-                                    className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0"
+                                    className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
@@ -188,7 +188,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     size="50"
                                     autoComplete="on"
                                     // value={toLocation}
-                                    className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0"
+                                    className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}

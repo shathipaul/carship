@@ -10,7 +10,7 @@ export default function HelpSection() {
     return (
         <section id="help" className="bg-gradient-to-b from-black relative to-gray-800 scroll-margin">
             <div className="container relative mx-auto">
-                <div className="flex flex-col text-center content-center space-y-8 mt-8 text-gray-400 p-5">
+                <div className="flex flex-col text-center content-center space-y-8 text-gray-400 p-5">
                     <h3 className={`${rambla.className} text-2xl text-blue-700`}>
                         Help with Car Shipping
                     </h3>

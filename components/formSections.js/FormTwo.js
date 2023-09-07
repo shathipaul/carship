@@ -113,6 +113,16 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         return null; // When 'Is Operable' is selected, no initial date is set
     };
 
+    const clearSelectedYear = () => {
+        setSelectedYear("Select Year");
+    };
+    const clearSelectedMake = () => {
+        setSelectedMake("Select Make");
+    };
+    const clearSelectedModel = () => {
+        setSelectedModel("Select Model");
+    };
+
 
 
     // useEffect(() => {
@@ -191,7 +201,9 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 className=" block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full disabled:opacity-50"
                             >
                                 <div
-                                    onClick={() => setIsYearOpen(!isYearOpen)}>
+                                    onClick={() => setIsYearOpen(!isYearOpen)}
+                                    onMouseEnter={clearSelectedYear}
+                                >
                                     {selectedYear}
                                 </div>
                                 {isYearOpen && (
@@ -218,12 +230,13 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
 
                                 className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ${selectedYear === "Select Year" ? "disabled opacity-50" : ""
                                     }`}
-                            // onMouseEnter={() => setIsMakeOpen(true)}
-                            // onMouseLeave={() => setIsMakeOpen(false)}
+                                onMouseEnter={() => setIsMakeOpen(true)}
+                                onMouseLeave={() => setIsMakeOpen(false)}
                             >
                                 <div
                                     className={`${!selectedYear ? "disabled" : ""}`}
                                     onClick={() => setIsMakeOpen(!isMakeOpen)}
+                                    onMouseEnter={clearSelectedMake}
                                 >
                                     {selectedMake}
                                 </div>
@@ -250,14 +263,15 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         <div className="mb-5 lg:mb-10 relative">
                             <div
 
-                                // onMouseEnter={() => setIsModelOpen(true)}
-                                // onMouseLeave={() => setIsModelOpen(false)}
+                                onMouseEnter={() => setIsModelOpen(true)}
+                                onMouseLeave={() => setIsModelOpen(false)}
                                 className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
                                     }`}>
 
                                 <div
                                     className={`${!selectedMake ? "disabled" : ""}`}
                                     onClick={() => setIsModelOpen(!isModelOpen)}
+                                    onMouseEnter={clearSelectedModel}
                                 >
                                     {selectedModel}
                                 </div>
@@ -312,26 +326,25 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 className="hidden"
                             />
                         </div>
-                        {/* <div className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full disabled:opacity-50">
-                            <div
-                                className={`${!calendarDate ? "disabled" : ""}`}
-                                onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-                            >
-                                {calendarDate}
+                        <div className="relative">
+                            <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
+                                When would you like to ship?
+                            </label>
+                            {/* <div className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                {isCalendarOpen && selectedOperable !== 'Is Operable' && (
+                                    <DatePicker
+                                        onChange={(date) => setSelectedDate(date)}
+                                        selected={selectedDate}
+                                        dateFormat="yyyy-MM-dd"
+                                    />
+                                )}
                             </div>
-                            {isCalendarOpen && selectedOperable !== 'Is Operable' && (
-                                <DatePicker
-                                    onChange={(date) => setSelectedDate(date)}
-                                    selected={selectedDate}
-                                    dateFormat="yyyy-MM-dd"
-                                />
-                            )}
                             <input
                                 {...register('shippingDate', { required: true })}
                                 value={selectedDate}
                                 className="hidden"
-                            />
-                        </div> */}
+                            /> */}
+                        </div>
 
                     </div>
                 </div>
