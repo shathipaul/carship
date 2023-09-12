@@ -9,6 +9,7 @@ export default function FormOne({ onNext, setFormData }) {
     const [value, setValue] = useState();
     const [filter, setFilter] = useState([]);
     const [FocusSp1Bx2, setFocusSp1Bx2] = useState(false);
+    const [inputValue1, setInputValue1] = useState('')
     // const [inputId, setInputId] = useState("city_from" + dropId);
 
 
@@ -79,6 +80,12 @@ export default function FormOne({ onNext, setFormData }) {
         }
     };
 
+    const handleValue = (value) => {
+        setInputValue1(value)
+    }
+
+    console.log(inputValue1)
+
     // const handleFromPlaceChanged = (place) => {
     //     if (place && place.address_components) {
     //         const zipCodeComponent = place.address_components.find(
@@ -119,7 +126,7 @@ export default function FormOne({ onNext, setFormData }) {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center"
+            className="content-center flex flex-col mt-8 space-y-5 lg:space-y-6 text-center"
         >
             <div className="self-center">
                 <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
@@ -160,8 +167,9 @@ export default function FormOne({ onNext, setFormData }) {
                                     {...register("shippingFrom", { required: true })}
                                     type="text"
                                     size="50"
-                                    autoComplete="on"
-                                    // value={fromLocation}
+                                    // autoComplete="on"
+                                    onSelect={(e) => handleValue(e.target.value)}
+                                    value={value}
                                     className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}

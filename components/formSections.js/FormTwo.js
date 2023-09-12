@@ -1,5 +1,5 @@
 import { rambla } from "@/pages";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -17,11 +17,10 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const [isMakeOpen, setIsMakeOpen] = useState(false);
     const [isModelOpen, setIsModelOpen] = useState(false);
     const [isOperable, setIsOperable] = useState(false);
-    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
     const [selectedDate, setSelectedDate] = useState(null);
-    const [calendarDate, setCalendarDate] = useState('Select Date')
     const [makeId, setMakeId] = useState('');
     const [error, setError] = useState('');
+    const datePickerRef = useRef(null);
 
     const { register, handleSubmit, setValue, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
@@ -98,32 +97,27 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const handleOperable = (option) => {
         setSelectedOperable(option);
         setIsOperable(false);
-        setIsCalendarOpen(option !== 'Is Operable');
+        setValue('vehicleOperable', option);
     }
-
-    const handleCalendar = (date) => {
-        setCalendarDate(date)
-        setIsCalendarOpen(false)
-    }
-
-    const setInitialDate = () => {
-        if (selectedOperable !== 'Is Operable') {
-            return new Date(); // Set the initial date to the current date or another desired date
-        }
-        return null; // When 'Is Operable' is selected, no initial date is set
-    };
 
     const clearSelectedYear = () => {
         setSelectedYear("Select Year");
     };
     const clearSelectedMake = () => {
         setSelectedMake("Select Make");
+        setSelectedModel("Select Model");
+        setSelectedOperable("Is Operable?")
     };
     const clearSelectedModel = () => {
         setSelectedModel("Select Model");
+        setSelectedOperable("Is Operable?")
     };
 
-
+    useEffect(() => {
+        if (selectedOperable !== 'Is Operable?') {
+            datePickerRef.current.setOpen(true);
+        }
+    }, [selectedOperable]);
 
     // useEffect(() => {
     //     async function getManufacturesData() {
@@ -262,7 +256,6 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
 
                         <div className="mb-5 lg:mb-10 relative">
                             <div
-
                                 onMouseEnter={() => setIsModelOpen(true)}
                                 onMouseLeave={() => setIsModelOpen(false)}
                                 className={`block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ${selectedMake === "Select Make" ? "disabled opacity-50" : ""
@@ -305,8 +298,6 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                 Is the vehicle operable?
                             </label>
                             <div
-                                // onMouseEnter={() => setIsOperable(true)}
-                                // onMouseLeave={() => setIsOperable(false)}
                                 className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full disabled:opacity-50">
 
                                 <div
@@ -330,22 +321,29 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
                                 When would you like to ship?
                             </label>
-                            {/* <div className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
-                                {isCalendarOpen && selectedOperable !== 'Is Operable' && (
+                            <div className="block font-semibold bg-gray-100 focus:bg-white border-0 border-blue-700 focus:outline-none placeholder-gray-400 focus:placeholder-gray-300 px-2 py-3 ring-2 ring-blue-700 text-center lg:text-xl text-gray-900 w-full disabled:opacity-50">
+                                {selectedOperable !== 'Is Operable' && (
                                     <DatePicker
+                                        ref={datePickerRef}
+                                        className="bg-gray-100 text-center placeholder:text-black placeholder:text-lg text-lg "
                                         onChange={(date) => setSelectedDate(date)}
                                         selected={selectedDate}
                                         dateFormat="yyyy-MM-dd"
+                                        placeholderText="Select Date"
                                     />
                                 )}
+                                {/* <input
+                                    {...register('shippingDate', { required: true })}
+                                    value={selectedDate ? selectedDate.toISOString().slice(0, 10) : ''}
+                                    className="hidden"
+                                /> */}
                             </div>
                             <input
                                 {...register('shippingDate', { required: true })}
-                                value={selectedDate}
+                                value={selectedDate ? selectedDate.toISOString().slice(0, 10) : ''}
                                 className="hidden"
-                            /> */}
+                            />
                         </div>
-
                     </div>
                 </div>
 
@@ -357,7 +355,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                     </button>
                     <button
                         type="submit"
-                        disabled={!isDirty || !isValid}
+                        // disabled={!isDirty || !isValid}
                         className="bg-gradient-to-r font-custom from-blue-900 hover:from-blue-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-500 hover:to-blue-400 w-36 lg:w-44">
                         Continue »
                     </button>

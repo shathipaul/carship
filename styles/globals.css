@@ -92,6 +92,14 @@ body {
   display: none;
 }
 
+.react-datepicker-wrapper input[type="text"] {
+  border: none;
+}
+
+:focus-visible {
+  outline: none;
+}
+
 /* select {
   -webkit-appearance: none;
   appearance: none;

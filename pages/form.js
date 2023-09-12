@@ -28,7 +28,7 @@ export default function Form() {
         console.log(formData.shippingFrom)
     }
 
-    // console.log(formData)
+    console.log(formData)
 
     return (
         <div div className="text-white">
