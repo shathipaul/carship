@@ -166,7 +166,6 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     //     }
     // }
 
-    console.log(calenderValue)
     return (
         <>
             <form
