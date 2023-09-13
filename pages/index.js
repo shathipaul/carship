@@ -37,8 +37,8 @@ export default function Home() {
         <Navbar />
         <Header />
         {/* <VideoSection /> */}
-        <ClientSection />
-        <PhoneCallSection />
+        {/* <ClientSection /> */}
+        {/* <PhoneCallSection /> */}
         <ServiceSection />
         <WhySection />
         <ReviewSection />
