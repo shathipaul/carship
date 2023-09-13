@@ -22,6 +22,8 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     const [error, setError] = useState('');
     const datePickerRef = useRef(null);
 
+    const [calenderValue, setCalenderValue] = useState('')
+
     const { register, handleSubmit, setValue, formState: { isDirty, isValid } } = useForm({ mode: "onChange" });
 
     const onSubmit = data => {
@@ -100,6 +102,11 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         setValue('vehicleOperable', option);
     }
 
+    const handleCalender = (date) => {
+        setCalenderValue(date ? date.toISOString().slice(0, 10) : '')
+        setValue('shippingDate', date);
+    }
+
     const clearSelectedYear = () => {
         setSelectedYear("Select Year");
     };
@@ -159,9 +166,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
     //     }
     // }
 
-
-
-
+    console.log(calenderValue)
     return (
         <>
             <form
@@ -326,7 +331,10 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                     <DatePicker
                                         ref={datePickerRef}
                                         className="bg-gray-100 text-center placeholder:text-black placeholder:text-lg text-lg "
-                                        onChange={(date) => setSelectedDate(date)}
+                                        onChange={(date) => {
+                                            setSelectedDate(date);
+                                            handleCalender(date);
+                                        }}
                                         selected={selectedDate}
                                         dateFormat="yyyy-MM-dd"
                                         placeholderText="Select Date"
@@ -337,12 +345,17 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                                     value={selectedDate ? selectedDate.toISOString().slice(0, 10) : ''}
                                     className="hidden"
                                 /> */}
+                                <input
+                                    {...register('shippingDate', { required: true })}
+                                    value={calenderValue}
+                                    className="hidden"
+                                />
                             </div>
-                            <input
+                            {/* <input
                                 {...register('shippingDate', { required: true })}
-                                value={selectedDate ? selectedDate.toISOString().slice(0, 10) : ''}
-                                className="hidden"
-                            />
+                                value={calenderValue}
+                            // className="hidden"
+                            /> */}
                         </div>
                     </div>
                 </div>
