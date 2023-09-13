@@ -39,11 +39,11 @@ export default function Home() {
         {/* <VideoSection /> */}
         {/* <ClientSection /> */}
         {/* <PhoneCallSection /> */}
-        <ServiceSection />
-        <WhySection />
-        <ReviewSection />
-        <HelpSection />
-        <div className="bg-gradient-to-b from-gray-800 h-16 to-blue-900"></div>
+        {/* <ServiceSection /> */}
+        {/* <WhySection /> */}
+        {/* <ReviewSection /> */}
+        {/* <HelpSection /> */}
+        {/* <div className="bg-gradient-to-b from-gray-800 h-16 to-blue-900"></div> */}
         <Footer />
       </main>
     </>
