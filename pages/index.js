@@ -1,4 +1,6 @@
 import ClientSection from '@/components/ClientSection'
+import DescriptionSection from '@/components/DescriptionSection'
+import DropDownSection from '@/components/DropDownSection'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import HelpSection from '@/components/HelpSection'
@@ -36,6 +38,8 @@ export default function Home() {
       >
         <Navbar />
         <Header />
+        <DropDownSection />
+        <DescriptionSection />
         {/* <VideoSection /> */}
         {/* <ClientSection /> */}
         {/* <PhoneCallSection /> */}
