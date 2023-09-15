@@ -3,7 +3,7 @@ import { rambla } from '@/pages';
 
 export default function DropDownSection() {
     return (
-        <div className='text-black py-4 px-32'>
+        <div className='text-black py-4 px-10 lg:px-32'>
 
             <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
                 <div className='flex lg:justify-center items-center font-bold text-2xl'>
