@@ -34,7 +34,7 @@ export default function DescriptionSection() {
                         <div className="text-black py-4">
                             <p className="text-2xl font-bold">Step {data.id}</p>
                             <p className={`${rambla.className} text-3xl font-bold text-gray-800 py-2`}>{data.title}</p>
-                            <Image className='lg:hidden py-2 w-80 m-auto' src={data.image} alt='' />
+                            <Image className='lg:hidden py-2 md:w-80 m-auto' src={data.image} alt='' />
                             <p className="text-gray-400">{data.des}</p>
                         </div>
                         <div className=''>
