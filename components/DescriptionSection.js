@@ -1,3 +1,5 @@
+import { rambla } from '@/pages';
+
 export default function DescriptionSection() {
     const stepData = [
         { id: 1, image: '', title: 'Get a quote and book your order', des: 'If you want to know how to ship a car across the country or anywhere else, getting a quote is the first step in the process. Contact us today to get your free instant quote. Use our instant online quote calculator, all it takes is just a couple of minutes of your time. Alternatively, you can speak directly with our shipping advisors at (864) 546-5038 or use Live Chat.' },
@@ -26,7 +28,7 @@ export default function DescriptionSection() {
                         className="text-black py-4"
                     >
                         <p className="text-2xl font-bold">Step {data.id}</p>
-                        <p className="text-3xl font-bold text-gray-800 py-2">{data.title}</p>
+                        <p className={`${rambla.className} text-3xl font-bold text-gray-800 py-2`}>{data.title}</p>
                         <p className="text-gray-400">{data.des}</p>
                     </div>)
                 }
