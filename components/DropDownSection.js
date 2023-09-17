@@ -29,9 +29,9 @@ export default function DropDownSection() {
                 <Image className='lg:hidden py-1 md:w-80 m-auto' src={img3} alt='' />
             </div>
             <div className='flex justify-between py-2'>
-                <Image className='hidden lg:block w-60 m-auto' src={img1} alt='' />
-                <Image className='hidden lg:block w-60 m-auto' src={img2} alt='' />
-                <Image className='hidden lg:block w-60 m-auto' src={img3} alt='' />
+                <Image className='hidden lg:block w-40 m-auto' src={img1} alt='' />
+                <Image className='hidden lg:block w-40 m-auto' src={img2} alt='' />
+                <Image className='hidden lg:block w-40 m-auto' src={img3} alt='' />
             </div>
         </div>
     )
