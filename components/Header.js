@@ -1,19 +1,21 @@
 import { rambla } from "@/pages";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Typewriter } from "react-simple-typewriter";
 
 export default function Header() {
-    const [isBouncing, setBouncing] = useState(false);
+    const [shouldShake, setShouldShake] = useState(false);
 
-    const handleButtonClick = () => {
-        setBouncing(true);
+    useEffect(() => {
+        // Start shaking after 3 seconds
+        const shakeTimer = setTimeout(() => {
+            setShouldShake(true);
+        }, 2000);
 
-        // After a delay, reset the bouncing state
-        setTimeout(() => {
-            setBouncing(false);
-        }, 1000 * 3); // Reset after 3 seconds (3 bounces)
-    };
+        // Clear the timer if the component unmounts
+        return () => clearTimeout(shakeTimer);
+    }, []);
+
 
 
     return (
@@ -63,7 +65,8 @@ export default function Header() {
                     </div>
                     <div className="justify-center p-5 self-center">
                         <Link href={'/form'}>
-                            <button className="bg-blue-700 hover:bg-blue-900 px-5 sm:px-6 py-3 sm:py-5 rounded shadow-md text-xl sm:text-2xl font-semibold animate-bounce-btn">
+                            <button className={`bg-blue-700 hover:bg-blue-900 px-5 sm:px-6 py-3 sm:py-5 rounded shadow-md text-xl sm:text-2xl font-semibold animate-bounce-btn ${shouldShake ? 'animate-shake' : ''
+                                }`}>
                                 Calculate Your Rate
                             </button>
                         </Link>
