@@ -2,6 +2,8 @@ import { rambla } from "@/pages";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Typewriter } from "react-simple-typewriter";
+import giphy from "../public/assets/video/Truck v7 no BG.gif"
+import Image from "next/image";
 
 export default function Header() {
     const [shouldShake, setShouldShake] = useState(false);
@@ -19,11 +21,11 @@ export default function Header() {
 
 
     return (
-        <header className="bg-gradient-to-b from-yellow-500 p-2 pb-16 pt-10 sm:pt-14 md:pt-16 lg:pt-24 relative to-white via-yellow-200">
+        <header className="bg-gradient-to-b from-yellow-500 p-2 pb-16 pt-8 sm:pt-14 md:pt-16 lg:pt-8 relative to-white via-yellow-200">
             <div className="container mx-auto relative">
-                <div className="content-center flex flex-col mt-14 space-y-14 text-center">
+                <div className="content-center flex flex-col space-y-4 text-center">
                     <div className="self-center">
-                        <h1 className={`${rambla.className} text-4xl sm:text-6xl lg:text-7xl`}>
+                        <h1 className={`${rambla.className} text-4xl sm:text-6xl lg:text-6xl`}>
                             The best way to
                             <br />
                             <span className="bg-clip-text bg-gradient-to-r from-blue-900 italic text-transparent to-blue-400">
@@ -49,7 +51,7 @@ export default function Header() {
                             </span>
                         </h1>
                     </div>
-                    <div className="leading-7 self-center text-gray-300 text-sm sm:text-xl">
+                    <div className="leading-6 self-center text-gray-300 text-sm sm:text-xl">
                         <p className="text-blue-900 font-semibold">
                             <span className="font-bold text-base sm:text-2xl text-blue-400">
                                 Real quotes {' '}
@@ -75,6 +77,12 @@ export default function Header() {
                 </div>
 
             </div>
+            <Image
+                src={giphy}
+                width={800}
+                height={80}
+                className="mx-auto"
+                alt="" />
         </header>
     )
 }

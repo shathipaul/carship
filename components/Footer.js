@@ -21,12 +21,12 @@ export default function Footer() {
                     loading="eager"
                     priority="true" /> */}
 
-                <Image
+                {/* <Image
                     src={giphy}
                     width={800}
                     height={80}
                     className="mx-auto"
-                    alt="" />
+                    alt="" /> */}
             </div>
             <div className="bg-black flex flex-col py-4 px-1 space-y-3 text-gray-400 text-sm">
                 <div className="flex flex-wrap justify-center p-2 space-x-4 text-gray-300">

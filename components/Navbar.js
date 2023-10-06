@@ -11,15 +11,15 @@ export default function Navbar() {
                     <Link href={"/"}>carship</Link>
                 </div>
                 <div className="col-span-2 content-center flex items-center justify-end space-x-2">
-                    <Link href={"#video"}>
+                    {/* <Link href={"#video"}>
                         <button ><GoVideo className="h-6 w-8" /></button>
-                    </Link>
+                    </Link> */}
                     <Link href={"#phone"}>
                         <button ><LuPhoneCall className="h-6 w-8" /></button>
                     </Link>
-                    <Link href={"#help"}>
+                    {/* <Link href={"#help"}>
                         <button ><BiMessageDetail className="h-6 w-8" /></button>
-                    </Link>
+                    </Link> */}
                 </div>
             </div>
         </nav>

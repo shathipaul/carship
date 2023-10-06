@@ -76,7 +76,7 @@ body {
 }
 
 .animate-bounce-btn {
-  animation: bounce 2s infinite;
+  animation: bounce 4s infinite;
   animation-fill-mode: forwards;
 }
 
