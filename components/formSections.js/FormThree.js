@@ -22,7 +22,7 @@ export default function FormThree({ onPrev, setFormData }) {
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
                         <span className="bg-clip-text bg-gradient-to-r from-blue-900 text-transparent to-blue-400">
-                            Perfect. Youre almost done!
+                            Perfect. Your almost done!
                         </span>
                     </h4>
                 </div>
@@ -56,9 +56,9 @@ export default function FormThree({ onPrev, setFormData }) {
                                         className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full mr-2"
                                         placeholder="First Name"
                                     />
-                                    {errors.firstName && (
+                                    {/* {errors.firstName && (
                                         <p className="absolute border-bottom bg-blue-700 p-1 text-sm text-white w-full z-50">{errors.firstName.message}</p>
-                                    )}
+                                    )} */}
                                 </div>
                                 <div className="relative">
                                     <input
@@ -121,11 +121,11 @@ export default function FormThree({ onPrev, setFormData }) {
                                 className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
                                 placeholder="(000) 000-0000"
                             />
-                            {errors.phone && (
+                            {/* {errors.phone && (
                                 <p className="absolute border-bottom bg-blue-700 p-1 text-sm text-white w-full z-50">{errors.phone.message}</p>
-                            )}
+                            )} */}
                             <div className="mt-1 text-xs lg:text-sm text-gray-400">
-                                To verify youre a real person and not a robot, we may send you a confirmation code.
+                                To verify your a real person and not a robot, we may send you a confirmation code.
                             </div>
                         </div>
                     </div>
