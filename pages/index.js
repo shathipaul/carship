@@ -1,10 +1,13 @@
 import ClientSection from '@/components/ClientSection'
+import Contact from '@/components/Contact'
 import DescriptionSection from '@/components/DescriptionSection'
 import DropDownSection from '@/components/DropDownSection'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import HelpSection from '@/components/HelpSection'
+import Hurry from '@/components/Hurry'
 import Navbar from '@/components/Navbar'
+import OurDriver from '@/components/OurDriver'
 import PhoneCallSection from '@/components/PhoneCallSection'
 import ReviewSection from '@/components/ReviewSection'
 import ServiceSection from '@/components/ServicesSection'
@@ -40,6 +43,9 @@ export default function Home() {
         <Header />
         <DropDownSection />
         <DescriptionSection />
+        <Hurry />
+        <OurDriver />
+        <Contact />
         {/* <VideoSection /> */}
         {/* <ClientSection /> */}
         {/* <PhoneCallSection /> */}

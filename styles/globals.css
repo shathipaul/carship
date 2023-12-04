@@ -100,6 +100,22 @@ body {
   outline: none;
 }
 
+.bg-Blue {
+  background-color: #2C69EC;
+}
+
+.text-blue {
+  color: #2C69EC;
+}
+
+.bg-contact {
+  background-color: #0A3A64;
+}
+
+.contact-text {
+  color: #0A3A64;
+}
+
 /* select {
   -webkit-appearance: none;
   appearance: none;
