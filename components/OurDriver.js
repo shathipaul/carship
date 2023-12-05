@@ -1,8 +1,8 @@
 export default function OurDriver() {
     return (
         <div className="text-center py-10">
-            <h3 className="uppercase font-semibold text-blue text-lg lg:text-xl pb-3">Our priority is to the driver</h3>
-            <h1 className="text-3xl contact-text lg:text-5xl font-semibold pb-5 w-4/5 m-auto">We perform driver helpful DOT physical exam to assist obtaining a CDL medical card </h1>
+            <h3 className="uppercase font-semibold text-blue text-xl px-8 pb-3">Our priority is to the driver</h3>
+            <h1 className=" contact-text text-5xl font-semibold pb-5 lg:w-4/5 m-auto">We perform driver helpful DOT physical exam to assist obtaining a CDL medical card </h1>
             <div className="grid lg:grid-cols-2 px-6 lg:px-16 gap-6">
                 <div>
                     <h3 className="contact-text text-xl font-semibold">Lorem Ipsum Generator, Origins and Meaning</h3>

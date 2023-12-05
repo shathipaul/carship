@@ -42,7 +42,7 @@ export default function Home() {
         <Navbar />
         <Header />
         <DropDownSection />
-        <DescriptionSection />
+        {/* <DescriptionSection /> */}
         <Hurry />
         <OurDriver />
         <Contact />
