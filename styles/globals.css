@@ -116,6 +116,11 @@ body {
   color: #0A3A64;
 }
 
+.titleFont {
+  font-size: 40px;
+  font-weight: 700;
+}
+
 /* select {
   -webkit-appearance: none;
   appearance: none;
