@@ -1,6 +1,6 @@
 export default function Hurry() {
     return (
-        <div className="bg-blue-600 py-20 text-center">
+        <div className="bg-blue-600 py-10 lg:py-14 text-center">
             <h3 className="uppercase text-lg lg:text-xl pb-3">Cost to ship your car?</h3>
             <h1 className="text-3xl lg:text-5xl font-semibold pb-5 w-4/5 m-auto">Affordable prices to ship your vehicle nationwide! Call in to speak to our Auto Transport Specialists or get an online quote in seconds!</h1>
             <div className="flex flex-col items-center justify-center lg:block pt-6">
