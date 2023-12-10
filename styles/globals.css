@@ -121,6 +121,16 @@ body {
   font-weight: 700;
 }
 
+.custom-font {
+  font-family: lato, HelveticaNeue, "Helvetica Neue", Helvetica-Neue, Helvetica, Arial, Bangla351, sans-serif;
+  max-width: 900px;
+  margin: auto;
+  margin-bottom: 20px !important;
+  color: #0A3A64 !important;
+  /* font-weight: 800;
+  font-size: 40px; */
+}
+
 /* select {
   -webkit-appearance: none;
   appearance: none;
