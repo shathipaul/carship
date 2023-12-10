@@ -1,3 +1,4 @@
+import { FaRegCopyright } from "react-icons/fa";
 export default function OurDriver() {
     const carData = [
         { id: 1, title: 'Pass Your DOT Medical Exam!', des: 'We know how important it is that you maintain a current CDL medical card. With extensive knowledge of the exam requirements, we will guide you through so you can Keep on Truckin.' },
@@ -7,7 +8,7 @@ export default function OurDriver() {
     return (
         <div className="text-center py-8">
             <h3 className="uppercase font-semibold text-blue text-xl px-8 pb-3">Our priority is to the driver!</h3>
-            <h1 className="  custom-font text-5xl px-2 font-semibold">We Perform Driver Helpful DOT Physical Exam to Assist Obtaining a CDL Medical Card.</h1>
+            <h1 className=" custom-font text-4xl px-3">We Perform Driver Helpful<FaRegCopyright className="inline" /> DOT Physical Exam to Assist Obtaining a CDL Medical Card.</h1>
             <div className="grid lg:grid-cols-2 px-4 lg:px-16 gap-6">
                 {
                     carData.map(data => <div key={data.id}>
