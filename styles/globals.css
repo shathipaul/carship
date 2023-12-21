@@ -122,7 +122,7 @@ body {
 }
 
 .custom-font {
-  font-family: lato, HelveticaNeue, "Helvetica Neue", Helvetica-Neue, Helvetica, Arial, Bangla351, sans-serif;
+  font-family: 'Lato', sans-serif;
   max-width: 900px;
   margin: auto;
   margin-bottom: 20px !important;
