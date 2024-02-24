@@ -130,12 +130,12 @@ export default function FormOne({ onNext, setFormData }) {
         >
             <div className="self-center">
                 <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                    <span className="bg-clip-text bg-gradient-to-r from-blue-900 text-transparent to-blue-400">
+                    <span className="">
                         Calculate Shipping Rates
                     </span>
                 </h4>
             </div>
-            <div className="self-center text-blue-900 font-semibold">
+            <div className="self-center  font-semibold">
                 <div className="text-lg lg:text-xl">
                     Time is money. Lets save both!
                     <br />
@@ -147,7 +147,7 @@ export default function FormOne({ onNext, setFormData }) {
 
 
 
-            <div className="bg-gray-300 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
+            <div className="bg-blue-700 max-w-md py-6 lg:py-10 px-4  rounded self-center w-full">
                 <div className="grid grid-cols-1">
                     <LoadScript googleMapsApiKey="AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo" libraries={libraries}>
                         <Autocomplete
@@ -157,9 +157,10 @@ export default function FormOne({ onNext, setFormData }) {
                                 types: ['(regions)'],
                                 componentRestrictions: { country: 'us' },
                             }}
+
                         >
-                            <div className="mb-5 lg:mb-10 relative">
-                                <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase text-blue-900">
+                            <div className="mb-3  relative bg-gray-100">
+                                <label className="block font-bold pt-2 px-4 text-start tracking-wide text-xs lg:text-sm uppercase text-blue-900">
                                     Where is your vehicle now?
                                 </label>
 
@@ -170,7 +171,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     // autoComplete="on"
                                     onSelect={(e) => handleValue(e.target.value)}
                                     value={value}
-                                    className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0 font-semibold"
+                                    className="appearance-none bg-gray-100  block focus:outline-none placeholder-gray-400  px-4 py-3 text-lg text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
@@ -185,8 +186,8 @@ export default function FormOne({ onNext, setFormData }) {
                                 componentRestrictions: { country: 'us' },
                             }}
                         >
-                            <div className="relative">
-                                <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase text-blue-900">
+                            <div className="relative bg-gray-100">
+                                <label className="block text-start px-4 font-bold pt-2 tracking-wide text-xs lg:text-sm uppercase text-blue-900">
                                     Where are you shipping to?
                                 </label>
 
@@ -196,7 +197,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     size="50"
                                     autoComplete="on"
                                     // value={toLocation}
-                                    className="appearance-none bg-gray-100 focus:bg-white block border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-900 text-center text-xl text-gray-900 w-full border-0 font-semibold"
+                                    className="appearance-none bg-gray-100 block focus:outline-none placeholder-gray-400 focus:placeholder-gray-400 px-4 py-3  text-lg text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
@@ -204,19 +205,19 @@ export default function FormOne({ onNext, setFormData }) {
                             </div>
                         </Autocomplete>
                     </LoadScript>
-
+                    <div className="flex justify-center relative self-center space-x-5 w-full pt-4">
+                        <button
+                            type="submit"
+                            disabled={!isDirty || !isValid}
+                            className="bg-gradient-to-r font-custom from-blue-500 hover:from-blue-200 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-200 hover:to-blue-500 w-full"
+                        >
+                            Continue »
+                        </button>
+                    </div>
 
                 </div>
             </div>
-            <div className="flex justify-center relative self-center space-x-5 w-full">
-                <button
-                    type="submit"
-                    disabled={!isDirty || !isValid}
-                    className="bg-gradient-to-r font-custom from-blue-900 hover:from-blue-700 italic disabled:opacity-50 px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl to-blue-500 hover:to-blue-400 w-36 lg:w-44"
-                >
-                    Continue »
-                </button>
-            </div>
+
         </form>
     )
 

@@ -21,21 +21,21 @@ export default function FormThree({ onPrev, setFormData }) {
                 className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                        <span className="bg-clip-text bg-gradient-to-r from-blue-900 text-transparent to-blue-400">
+                        <span className="">
                             Perfect. Your almost done!
                         </span>
                     </h4>
                 </div>
                 <div className="self-center">
-                    <div className="text-lg lg:text-xl text-blue-900 font-semibold">
+                    <div className="text-lg lg:text-xl font-semibold">
                         Your privacy is important to us.
                         <br />
-                        <span className="text-bold text-blue-900 font-semibold text-sm lg:text-base uppercase">
+                        <span className="text-bold font-semibold text-sm lg:text-base uppercase">
                             Step 3 of 3 - Free Quote
                         </span>
                     </div>
                 </div>
-                <div className="bg-gray-300 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
+                <div className="bg-gray-300 text-blue-900 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
                     <div className="grid grid-cols-1">
                         <div className="mb-5 lg:mb-10 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
@@ -53,7 +53,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                         })}
                                         id="firstName"
                                         type="text"
-                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full mr-2"
+                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 placeholder:text-lg focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full mr-2"
                                         placeholder="First Name"
                                     />
                                     {/* {errors.firstName && (
@@ -71,7 +71,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                         })}
                                         id="lastName"
                                         type="text"
-                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ml-2"
+                                        className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 placeholder:text-lg focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full ml-2"
                                         placeholder="Last Name"
                                     />
                                     {errors.lastName && (
@@ -94,7 +94,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                 })}
                                 id="email"
                                 type="email"
-                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
+                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 placeholder:text-lg focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
                                 placeholder="Enter Your Email"
                             />
                             {errors.email && (
@@ -118,7 +118,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                 })}
                                 id="phone"
                                 type="number"
-                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
+                                className="appearance-none bg-gray-100 focus:bg-white block border-0 border-blue-700 focus:outline-none placeholder-gray-600 placeholder:text-lg focus:placeholder-gray-400 px-2 py-3 ring-2 ring-blue-700 text-center text-xl text-gray-900 w-full"
                                 placeholder="(000) 000-0000"
                             />
                             {/* {errors.phone && (

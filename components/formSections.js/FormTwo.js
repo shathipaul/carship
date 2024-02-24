@@ -173,21 +173,21 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                 className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                        <span className="bg-clip-text bg-gradient-to-r from-blue-900 text-transparent to-blue-400">
+                        <span className="">
                             {formData.shippingFrom} to {formData.shippingTo}
                         </span>
                     </h4>
                 </div>
                 <div className="self-center">
-                    <div className="text-lg lg:text-xl text-blue-900 font-semibold">
+                    <div className="text-lg lg:text-xl font-semibold">
                         We have matches for your route!
                         <br />
-                        <span className="text-bold text-blue-900 font-semibold text-sm lg:text-base uppercase">
+                        <span className="text-bold font-semibold text-sm lg:text-base uppercase">
                             Step 2 of 3 - Vehicle
                         </span>
                     </div>
                 </div>
-                <div className="bg-gray-300 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
+                <div className="bg-gray-300 text-blue-900 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
                     <div className="grid grid-cols-1">
                         <div className="mb-2 lg:mb-4 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
