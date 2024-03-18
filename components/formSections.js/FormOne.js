@@ -147,7 +147,19 @@ export default function FormOne({ onNext, setFormData }) {
 
 
 
-            <div className="bg-blue-700 max-w-md py-6 lg:py-10 px-4  rounded self-center w-full">
+            <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
+                <div className="self-center">
+                    <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize text-black`}>
+
+                        Get An Instant Quote
+
+                    </h4>
+                </div>
+                <div className="self-center  font-semibold pb-2">
+                    <div className="text-lg lg:text-lg capitalize">
+                        or call now
+                    </div>
+                </div>
                 <div className="grid grid-cols-1">
                     <LoadScript googleMapsApiKey="AIzaSyDZLB0fWDwJaAiNonHWeTuiElj3as5ZiIo" libraries={libraries}>
                         <Autocomplete
@@ -159,23 +171,25 @@ export default function FormOne({ onNext, setFormData }) {
                             }}
 
                         >
-                            <div className="mb-3  relative bg-gray-100">
-                                <label className="block font-bold pt-2 px-4 text-start tracking-wide text-xs lg:text-sm uppercase text-blue-900">
-                                    Where is your vehicle now?
+                            <div className="mb-3 py-2 relative border-2 border-[#e2e6ec]  bg-white">
+
+                                <label className="block text-start px-4 pt-2 text-base font-semibold text-black leading-5 level-t">
+                                    Transport car From
                                 </label>
 
                                 <input
                                     {...register("shippingFrom", { required: true })}
                                     type="text"
-                                    size="50"
+                                    size="40"
                                     // autoComplete="on"
                                     onSelect={(e) => handleValue(e.target.value)}
                                     value={value}
-                                    className="appearance-none bg-gray-100  block focus:outline-none placeholder-gray-400  px-4 py-3 text-lg text-gray-900 w-full border-0 font-semibold"
+                                    className="appearance-none bg-white block focus:outline-none placeholder-gray-400 focus:placeholder-gray-400 px-4 py-2  text-lg text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
                                 />
+
                             </div>
                         </Autocomplete>
                         <Autocomplete
@@ -186,9 +200,9 @@ export default function FormOne({ onNext, setFormData }) {
                                 componentRestrictions: { country: 'us' },
                             }}
                         >
-                            <div className="relative bg-gray-100">
-                                <label className="block text-start px-4 font-bold pt-2 tracking-wide text-xs lg:text-sm uppercase text-blue-900">
-                                    Where are you shipping to?
+                            <div className="py-2 relative border-2 border-[#e2e6ec]  bg-white">
+                                <label className="block text-start px-4 pt-2 text-base font-semibold text-black leading-5 level-t">
+                                    Transport car To
                                 </label>
 
                                 <input
@@ -197,7 +211,7 @@ export default function FormOne({ onNext, setFormData }) {
                                     size="50"
                                     autoComplete="on"
                                     // value={toLocation}
-                                    className="appearance-none bg-gray-100 block focus:outline-none placeholder-gray-400 focus:placeholder-gray-400 px-4 py-3  text-lg text-gray-900 w-full border-0 font-semibold"
+                                    className="appearance-none bg-white block focus:outline-none placeholder-gray-400 focus:placeholder-gray-400 px-4 py-2  text-lg text-gray-900 w-full border-0 font-semibold"
                                     placeholder="Enter City or Zip"
                                 // onChange={handleChange}
                                 // onFocus={handleFocus}
@@ -205,6 +219,14 @@ export default function FormOne({ onNext, setFormData }) {
                             </div>
                         </Autocomplete>
                     </LoadScript>
+
+                    {/* <div className='flex items-center py-4 text-black'>
+                        <span className="block text-lg font-bold  leading-5 level-t">Transport type</span>
+                        <input type='radio' value={'yes'} checked />
+                        <level className='font-semibold'>Open</level>
+                        <input type='radio' value={'No'} />
+                        <level className='font-semibold'>Enclosed</level>
+                    </div> */}
                     <div className="flex justify-center relative self-center space-x-5 w-full pt-4">
                         <button
                             type="submit"

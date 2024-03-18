@@ -168,6 +168,11 @@ body {
   }
 }
 
+/* input level style */
+.level-t {
+  transition: transform .2s cubic-bezier(.39, .575, .565, 1), font-size .2s cubic-bezier(.39, .575, .565, 1);
+}
+
 /* Adjust the input styles as needed */
 .autocomplete-input {
   width: 100%;
