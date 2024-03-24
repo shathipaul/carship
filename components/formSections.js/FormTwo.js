@@ -188,6 +188,18 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                     </div>
                 </div>
                 <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
+                    <div className="self-center">
+                        <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize`}>
+
+                            Get An Instant Quote
+
+                        </h4>
+                    </div>
+                    <div className="self-center  font-semibold pb-2">
+                        <div className="text-lg lg:text-lg capitalize">
+                            or call now
+                        </div>
+                    </div>
                     <div className="grid grid-cols-1">
                         <div className="mb-2 lg:mb-4 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
