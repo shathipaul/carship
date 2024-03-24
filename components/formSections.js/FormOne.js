@@ -149,7 +149,7 @@ export default function FormOne({ onNext, setFormData }) {
 
             <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
                 <div className="self-center">
-                    <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize text-black`}>
+                    <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize`}>
 
                         Get An Instant Quote
 
