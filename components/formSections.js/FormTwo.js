@@ -187,7 +187,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         </span>
                     </div>
                 </div>
-                <div className="bg-gray-300 text-blue-900 bg-opacity-10 max-w-md p-5 lg:p-8 rounded self-center w-full">
+                <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
                     <div className="grid grid-cols-1">
                         <div className="mb-2 lg:mb-4 relative">
                             <label className="block font-bold mb-2 tracking-wide text-xs lg:text-sm uppercase">
