@@ -202,7 +202,7 @@ body {
 
 .pac-item-query {
   font-size: 16px;
-  color: #434343;
+  color: #000000;
   font-weight: 600;
 }
 
@@ -210,4 +210,5 @@ body {
   border-top: none !important;
   font-size: 16px;
   font-weight: 600;
+  color: #000000;
 }
