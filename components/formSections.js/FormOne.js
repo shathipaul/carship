@@ -130,13 +130,13 @@ export default function FormOne({ onNext, setFormData }) {
         >
             <div className="self-center">
                 <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                    <span className="">
+                    <span className="bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
                         Calculate Shipping Rates
                     </span>
                 </h4>
             </div>
-            <div className="self-center  font-semibold">
-                <div className="text-lg lg:text-xl">
+            <div className="self-center font-semibold">
+                <div className="text-lg">
                     Time is money. Lets save both!
                     <br />
                     <span className="text-bold text-sm lg:text-base uppercase">
@@ -147,7 +147,7 @@ export default function FormOne({ onNext, setFormData }) {
 
 
 
-            <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
+            <div className="bg-gray-300 bg-opacity-10  p-5 lg:p-8 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize`}>
 

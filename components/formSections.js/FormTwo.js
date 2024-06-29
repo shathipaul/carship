@@ -126,46 +126,6 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
         }
     }, [selectedOperable]);
 
-    // useEffect(() => {
-    //     async function getManufacturesData() {
-    //         if (page >= 3) return setVehicleMakeArr(vehicleMakeArr.sort((a, b) => a > b ? 1 : a == b ? 0 : -1))
-    //         const response = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmanufacturers?format=json&page=' + page);
-
-    //         if (response.ok) {
-    //             const data = await response.json();
-    //             console.log(data)
-
-    //             const companiesList = [...new Set(data.Results.map(a => a.Mfr_CommonName).filter(a => a != null))]
-
-    //             console.log({ companiesList })
-    //             setVehicleMakeArr([...new Set([...vehicleMakeArr, ...companiesList])])
-    //             setPage(page + 1)
-    //         } else {
-    //             const errorData = await response.json();
-    //             console.error('Error:', errorData);
-    //         }
-    //     }
-
-    //     getManufacturesData()
-    // }, [page])
-
-    // const onVehicleMakeSelect = async (make) => {
-    //     var arr = []
-    //     arr.loading = true
-    //     setVehicleModelArr(arr)
-    //     const response = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformakeyear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(selectedYear)}?format=json`);
-
-    //     if (response.ok) {
-    //         const data = await response.json();
-    //         const modelsList = [...new Set(data.Results.map(a => a.Model_Name).filter(a => a != null))]
-    //         console.log("Models for " + make + ":", modelsList)
-    //         setVehicleModelArr(modelsList)
-    //     } else {
-    //         const errorData = await response.json();
-    //         console.error('Error:', errorData);
-    //     }
-    // }
-
     return (
         <>
             <form
@@ -173,7 +133,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                 className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                        <span className="">
+                        <span className="bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
                             {formData.shippingFrom} to {formData.shippingTo}
                         </span>
                     </h4>
@@ -187,7 +147,7 @@ export default function FormTwo({ onNext, onPrev, formData, setFormData }) {
                         </span>
                     </div>
                 </div>
-                <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
+                <div className="bg-gray-300 bg-opacity-10  p-5 lg:p-8 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
                     <div className="self-center">
                         <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize`}>
 

@@ -8,7 +8,7 @@ export default function OurDriver() {
     return (
         <div className="text-center py-8">
             <h3 className="uppercase font-semibold text-blue text-xl px-8 pb-3">Our priority is to the driver!</h3>
-            <h1 className=" custom-font text-4xl px-4">We Perform Driver Helpful DOT Physical Exam to Assist Obtaining a CDL Medical Card.</h1>
+            <h1 className=" custom-font font-semibold text-2xl md:text-4xl px-4">We Perform Driver Helpful DOT Physical Exam to Assist Obtaining a CDL Medical Card.</h1>
             <div className="grid lg:grid-cols-2 px-4 lg:px-16 gap-6">
                 {
                     carData.map(data => <div key={data.id}>
@@ -17,7 +17,7 @@ export default function OurDriver() {
                     </div>)
                 }
             </div>
-            <button className="bg-contact text-white text-xl px-8 py-2 rounded-full my-8">
+            <button className="bg-contact text-white text-xl px-8 py-2 rounded-full mt-8">
                 Learn More
             </button>
         </div>

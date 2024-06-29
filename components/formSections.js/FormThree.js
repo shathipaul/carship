@@ -1,18 +1,16 @@
 import { rambla } from "@/pages";
+import { useRouter } from "next/router";
 import { useForm } from "react-hook-form";
 
 export default function FormThree({ onPrev, setFormData }) {
     const { register, handleSubmit, reset, formState: { isDirty, isValid, errors } } = useForm({ mode: "onChange" });
+    const router = useRouter();
 
     const onSubmit = data => {
-        reset()
+        // reset()
         setFormData((prevData) => ({ ...prevData, ...data, confirm: true }))
+        router.push('/')
     }
-
-    const namePattern = /^[A-Za-z]+$/;
-    const emailPattern = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    const phonePattern = /^(\()?\d{3}(\))?(-|\s)?\d{3}(-|\s)\d{4}$/;
-
 
     return (
         <>
@@ -21,7 +19,7 @@ export default function FormThree({ onPrev, setFormData }) {
                 className="content-center flex flex-col mt-8 space-y-8 lg:space-y-10 text-center">
                 <div className="self-center">
                     <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-4xl`}>
-                        <span className="">
+                        <span className="bg-clip-text bg-gradient-to-r from-green-400 text-transparent to-blue-600">
                             Perfect. Your almost done!
                         </span>
                     </h4>
@@ -35,7 +33,7 @@ export default function FormThree({ onPrev, setFormData }) {
                         </span>
                     </div>
                 </div>
-                <div className="bg-blue-700 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
+                <div className="bg-gray-300 bg-opacity-10  p-5 lg:p-8 max-w-md px-3 pt-2 pb-9  rounded self-center w-full">
                     <div className="self-center">
                         <h4 className={`${rambla.className} text-2xl md:text-3xl lg:text-3xl capitalize`}>
 
@@ -59,7 +57,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                         {...register("firstName", {
                                             required: true,
                                             pattern: {
-                                                value: namePattern,
+                                                // value: namePattern,
                                                 message: "Please enter a valid first name."
                                             }
                                         })}
@@ -77,7 +75,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                         {...register("lastName", {
                                             required: true,
                                             pattern: {
-                                                value: namePattern,
+                                                // value: namePattern,
                                                 message: "Please enter a valid last name."
                                             }
                                         })}
@@ -100,7 +98,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                 {...register("email", {
                                     required: true,
                                     pattern: {
-                                        value: emailPattern,
+                                        // value: emailPattern,
                                         message: "Please enter a valid email."
                                     }
                                 })}
@@ -124,7 +122,7 @@ export default function FormThree({ onPrev, setFormData }) {
                                 {...register("phone", {
                                     required: true,
                                     pattern: {
-                                        value: phonePattern,
+                                        // value: phonePattern,
                                         message: "Please enter a valid phone number."
                                     }
                                 })}
@@ -143,11 +141,11 @@ export default function FormThree({ onPrev, setFormData }) {
                     </div>
                 </div>
                 <div className="flex justify-center relative self-center space-x-5 w-full">
-                    {/* <button
+                    <button
                         onClick={() => onPrev()}
                         className="bg-gray-500 hover:bg-gray-600 font-custom italic px-5 py-3 lg:py-4 rounded shadow text-lg lg:text-xl w-36 lg:w-44">
                         « Back
-                    </button> */}
+                    </button>
                     <button
                         type="submit"
                         disabled={!isDirty || !isValid}

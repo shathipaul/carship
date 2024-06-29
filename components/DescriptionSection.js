@@ -13,7 +13,7 @@ export default function DescriptionSection() {
 
     return (
         <div className="py-4 px-10 lg:px-32">
-            <div className="text-gray-400">
+            <div className="text-gray-400 hidden lg:block">
                 <p>
                     There are several reasons why you might be wondering how to transport a car. You might have bought your dream car online and need to know how to ship a car overseas to get it home. Perhaps you’re relocating because of a promotion or a new job and need to know how to ship a car from state to state. There may be some of you who are heading south for the winter and want to know how to ship a car cross country.
 

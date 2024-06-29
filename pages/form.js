@@ -3,7 +3,9 @@ import Navbar from "@/components/Navbar";
 import FormOne from "@/components/formSections.js/FormOne";
 import FormThree from "@/components/formSections.js/FormThree";
 import FormTwo from "@/components/formSections.js/FormTwo";
+import Image from "next/image";
 import { useState } from "react";
+import img from "../public/assets/car-image/Car Shipping Carrier.png";
 
 export default function Form() {
     const [step, setStep] = useState(1);
@@ -25,15 +27,12 @@ export default function Form() {
             .catch(err => console.log(err))
 
         console.log('submit the form')
-        console.log(formData.shippingFrom)
     }
-
-    // console.log(formData)
 
     return (
         <div div className="text-white">
             <Navbar />
-            <section className="bg-gradient-to-b from-blue-600 p-2 pb-10 relative to-white">
+            <section className="bg-gradient-to-b from-black p-2 pb-10 relative to-blue-900">
                 <div className="container mx-auto relative">
                     {step === 1 && <FormOne
                         formData={formData}
@@ -50,6 +49,15 @@ export default function Form() {
                         onPrev={prevStep} />}
                 </div>
             </section>
+            <div className="bg-blue-900 pt-20">
+                <Image
+                    className="mx-auto"
+                    src={img}
+                    alt="cars"
+                    loading="eager"
+                    priority="true" />
+
+            </div>
             <Footer />
         </div>
     )

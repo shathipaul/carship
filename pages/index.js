@@ -15,6 +15,8 @@ import VideoSection from '@/components/VideoSection'
 import WhySection from '@/components/WhySection'
 import { Rambla } from 'next/font/google'
 import Head from 'next/head'
+import img from "../public/assets/car-image/Car Shipping Carrier.png";
+import Image from 'next/image'
 
 export const rambla = Rambla({
   weight: ['700'],
@@ -42,18 +44,23 @@ export default function Home() {
         <Navbar />
         <Header />
         <DropDownSection />
-        {/* <DescriptionSection /> */}
+        <DescriptionSection />
         <Hurry />
         <OurDriver />
-        <Contact />
-        {/* <VideoSection /> */}
-        {/* <ClientSection /> */}
-        {/* <PhoneCallSection /> */}
-        {/* <ServiceSection /> */}
-        {/* <WhySection /> */}
-        {/* <ReviewSection /> */}
-        {/* <HelpSection /> */}
-        {/* <div className="bg-gradient-to-b from-gray-800 h-16 to-blue-900"></div> */}
+        <ClientSection />
+        <PhoneCallSection />
+        <ServiceSection />
+        <WhySection />
+        <ReviewSection />
+        <HelpSection />
+        <div className="bg-gradient-to-b from-gray-800  to-blue-900 pt-20">
+          <Image
+            className="mx-auto"
+            src={img}
+            alt="cars"
+            loading="eager"
+            priority="true" />
+        </div>
         <Footer />
       </main>
     </>

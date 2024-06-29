@@ -7,9 +7,9 @@ import Image from 'next/image';
 
 export default function DropDownSection() {
     return (
-        <div className='text-black py-4 px-10 lg:px-32'>
+        <div className='text-black pt-16 px-10 lg:px-32 hidden lg:block'>
 
-            <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
+            <div className='grid  lg:grid-cols-3 gap-8'>
                 <div className='flex lg:justify-center items-center font-bold text-2xl'>
                     <span className='bg-blue-700 text-white p-5 rounded-full w-12 h-12 flex justify-center items-center'>1</span>
                     <span className={`${rambla.className} px-4 text-gray-800`}>Get a quote and book your order</span>
