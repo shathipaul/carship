@@ -7,7 +7,7 @@ import Image from 'next/image';
 
 export default function DropDownSection() {
     return (
-        <div className='text-black pt-16 px-10 lg:px-32 hidden lg:block'>
+        <div className='text-black pt-16 px-6 md:px-10 lg:px-32 hidden lg:block'>
 
             <div className='grid  lg:grid-cols-3 gap-8'>
                 <div className='flex lg:justify-center items-center font-bold text-2xl'>
